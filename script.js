@@ -28,44 +28,44 @@
   let look = 0;
   setInterval(() => { if (!document.hidden) turnOn(looks, look = (look + 1) % looks.length) }, 2000);
 
-  /* Vinyl Playlist Maker: two records it has really done. The same songs go through each step:
-     tracklist, the JSON file, the Spotify API requests, the playlist. */
-  const RECORDS = [
-    ["fallout", "Fallout Season 2", "Ramin Djawadi", "28 of 28 songs", [["Codex Is Clear", "1:13"], ["A Lot of Earning Potential", "3:31"], ["Stay Behind Me", "3:03"], ["Empathy Is Like Mud", "2:32"], ["Just Getting Started", "3:03"], ["Progress Marches On", "2:10"]]],
-    ["witcher", "The Witcher: Season 1", "Sonya Belousova, Giona Ostinelli", "27 of 28 songs", [["Geralt Of Rivia", "1:52"], ["Toss A Coin To Your Witcher", "3:10"], ["Happy Childhoods Make For Dull Company", "3:16"], ["They're Alive", "1:42"], ["The Time of Axe and Sword Is Now", "4:57"], ["I'm Helping the Idiot", "2:45"]]]
+  /* Vinyl Playlist Maker: the Mass Effect Trilogy box set, its first real job. Six of the 85 songs go through each step:
+     tracklist, the JSON file, the Spotify API requests, the playlist. Place on the record, song, album in the file, album found, time. */
+  const SONGS = [
+    [1, "Uncharted Worlds", "Mass Effect", "Mass Effect", "1:15"],
+    [28, "Miranda", "Mass Effect 2", "Trilogy Collection Bonus Tracks", "1:40"],
+    [40, "Suicide Mission", "Mass Effect 2", "Mass Effect 2", "4:46"],
+    [51, "Leaving Earth", "Mass Effect 3", "Mass Effect 3", "2:04"],
+    [53, "I Am Alive And I Am Not Alone", "Mass Effect 3", "Mass Effect 3: Extended Cut", "1:51"],
+    [81, "Farewell and Into the Inevitable", "Mass Effect 3", "Mass Effect 3: Citadel", "2:01"]
   ];
+  const cover = n => `<i class="art" style="background-position:${n * 20}% 0"></i>`;
   const FLOW = [
-    ["Tracklist", 16, (song, time, n) => `<span>${n}. ${song}</span>`],
-    ["JSON", 18, song => `<span>{ <u>"title"</u>: "${song}" }</span>`],
-    ["Spotify API", 26, song => `<b>GET</b><span>/search?q=track:"${song}"</span>`],
-    ["Playlist", 30, (song, time, n) => `<i>${n}</i><span>${song}</span><em>${time}</em>`]
+    ["Tracklist", 18, ([place, song]) => `<span>${place}. ${song}</span>`],
+    ["JSON", 20, ([, song, album]) => `<span>{ <u>"title"</u>: "${song}", <u>"album"</u>: "${album}" }</span>`],
+    ["Spotify API", 30, ([, song, album]) => `<b>GET</b><span>/search?q=track:"${song}" album:"${album}"</span>`],
+    ["Playlist", 36, ([, song, , found, time], n) => `${cover(n)}<span>${song}<small>${found}</small></span><em>${time}</em>`]
   ];
   const maker = $("#maker");
-  let record = 0, stage = 0, beat = 0;
-  const lay = () => {
-    const [art, name, by, , songs] = RECORDS[record];
-    maker.innerHTML = `<ol class="flow">${FLOW.map(([label]) => `<li>${label}</li>`).join("")}</ol>
-      <div class="record"><div class="sleeve"><img src="img/cover-${art}.webp" width="300" height="300" alt=""></div><div><small>${by}</small><b>${name}</b><small class="count">28 songs</small></div><div class="play"></div></div>
-      <ol class="songs">${songs.map(() => "<li></li>").join("")}</ol>`;
-  };
+  let stage = 0, beat = 0;
+  maker.innerHTML = `<ol class="flow">${FLOW.map(([label]) => `<li>${label}</li>`).join("")}</ol>
+    <div class="record"><div class="sleeve"><img src="img/cover-mass-effect.webp" width="300" height="300" alt=""></div><div><small>Vinyl box set</small><b>Mass Effect Trilogy</b><small class="count"></small></div><div class="play"></div></div>
+    <ol class="songs">${"<li></li>".repeat(SONGS.length)}</ol>`;
+  const rows = maker.querySelectorAll(".songs li"), count = maker.querySelector(".count");
   const play = () => {
-    const [, , , found, songs] = RECORDS[record], rows = maker.querySelectorAll(".songs li");
     if (!beat) {
       maker.className = "maker step" + stage;
       maker.querySelectorAll(".flow li").forEach((li, n) => li.classList.toggle("on", n <= stage));
+      if (!stage) count.textContent = "85 songs";
     }
-    if (rows[beat]) { rows[beat].className = "in"; rows[beat].innerHTML = FLOW[stage][2](...songs[beat], beat + 1); }
-    if (stage === 2) {   // each request comes back with its song
-      const back = rows[beat - 5];
-      if (back) back.insertAdjacentHTML("beforeend", "<i>✓</i>");
-      if (beat === 14) maker.querySelector(".count").textContent = found + " found";
+    if (rows[beat]) { rows[beat].className = "in"; rows[beat].innerHTML = FLOW[stage][2](SONGS[beat], beat); }
+    if (rows[beat - 4]) rows[beat - 4].className = "";
+    if (stage === 2) {   // each request comes back with the album its song is on
+      if (rows[beat - 6]) rows[beat - 6].insertAdjacentHTML("beforeend", cover(beat - 6));
+      if (beat === 14) count.textContent = "81 found on 14 albums";
     }
-    rows.forEach((row, n) => { if (n === beat - 4) row.className = ""; });
-    if (++beat < FLOW[stage][1]) return;
-    beat = 0;
-    if (++stage === FLOW.length) { stage = 0; record = (record + 1) % RECORDS.length; lay(); }
+    if (++beat === FLOW[stage][1]) { beat = 0; stage = (stage + 1) % FLOW.length; }
   };
-  lay(); play();
+  play();
   setInterval(() => { if (!document.hidden) play(); }, 120);
 
   /* The recordings: the phone cut on narrow screens, playing only while in view */

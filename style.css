@@ -93,7 +93,7 @@ img{display:block;max-width:100%}
 .play{width:52px;height:52px;border-radius:50%;background:#1ed760 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") 54% 50%/52% no-repeat;transform:scale(0)}
 .step3 .play{transform:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .songs,.flow{list-style:none;margin:0;padding:0}
-.songs li{display:flex;gap:12px;height:41px;line-height:40px;border-top:1px solid #2a2a2a}
+.songs li{display:flex;align-items:center;gap:12px;height:54px;line-height:1.35;border-top:1px solid #2a2a2a}
 .songs .in{animation:arrive .35s ease-out}
 @keyframes arrive{from{opacity:0;transform:translateX(-14px)}}
 .songs span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
@@ -101,9 +101,12 @@ img{display:block;max-width:100%}
 .songs em{font-variant-numeric:tabular-nums}
 .songs u{text-decoration:none;color:#1ed760}
 .songs b{color:#1ed760}
-.step3 .songs i{width:1.2em;text-align:center}
-.step2 .songs i{color:#1ed760}
-.step1 .songs,.step2 .songs{font:14px/1 ui-monospace,Menlo,monospace}
+.songs small{display:block;overflow:hidden;text-overflow:ellipsis;color:#b3b3b3}
+.art{flex:none;width:40px;height:40px;border-radius:4px;background:url(img/me-covers.webp) 0 0/600% 100%}
+.step2 .art{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+.step1 .songs,.step2 .songs{font:14px/1.4 ui-monospace,Menlo,monospace}
+:is(.step1,.step2) .songs span{white-space:normal;overflow-wrap:anywhere}
 /* The four steps, each bar filling as its turn comes */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px;font-size:14px;color:#8a8a8a}
 .flow li{padding-top:9px;background:linear-gradient(#1ed760 0 0) 0 0/0 3px no-repeat,linear-gradient(#3a3a3a 0 0) 0 0/100% 3px no-repeat;white-space:nowrap}
@@ -126,6 +129,6 @@ img{display:block;max-width:100%}
   .phone{width:min(82%,300px)}
   .driving .go{margin-left:0}
 }
-@media(max-width:640px){.record{gap:10px;height:96px}.sleeve{--s:80px}.record b{font-size:18px}.play{width:38px;height:38px}.maker{font-size:15px}.songs li:nth-child(n+6){display:none}.flow{gap:6px;font-size:12px}.step1 .songs,.step2 .songs{font-size:12px}.film.sides{aspect-ratio:80/63;max-width:none}.film{aspect-ratio:7/8;max-width:440px;margin-inline:auto}.guide{aspect-ratio:390/560}}
+@media(max-width:640px){.record{gap:10px;height:96px}.sleeve{--s:80px}.record b{font-size:18px}.play{width:38px;height:38px}.maker{font-size:15px}.songs li:nth-child(n+6){display:none}.flow{gap:6px;font-size:12px}.step1 .songs,.step2 .songs{font-size:11.5px}.film.sides{aspect-ratio:80/63;max-width:none}.film{aspect-ratio:7/8;max-width:440px;margin-inline:auto}.guide{aspect-ratio:390/560}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media(max-width:360px){.flow{font-size:10.5px}.record b{font-size:15px}}
+@media(max-width:360px){.flow{font-size:10.5px}.record b{font-size:15px}.record small{font-size:11px}.sleeve{--s:64px}.songs b{display:none}.step1 .songs,.step2 .songs{font-size:10px}}
