@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Varun Arora: AI projects</title>
-<meta name="description" content="An iPhone app that finds better roads, a guide to 20 years of Ferrari, color grading for photos and video, a vinyl tracker and a smarter way to hunt for apartments.">
+<meta name="description" content="An iPhone app that finds better roads, a guide to 20 years of Ferrari, color grading for photos and video, a vinyl tracker, quick playlists for new records and a home finder.">
 <meta name="theme-color" content="#33446f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Varun Arora: AI projects">
 <meta property="og:title" content="Varun Arora: What I’m building with AI">
-<meta property="og:description" content="An iPhone app that finds better roads, a guide to 20 years of Ferrari, color grading for photos and video, a vinyl tracker and a smarter way to hunt for apartments.">
+<meta property="og:description" content="An iPhone app that finds better roads, a guide to 20 years of Ferrari, color grading for photos and video, a vinyl tracker, quick playlists for new records and a home finder.">
 <meta property="og:url" content="https://varuaror.github.io/AIProjects/">
 <meta property="og:image" content="https://varuaror.github.io/AIProjects/preview.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Roboto+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to the projects</a>
@@ -79,12 +79,12 @@
     <h2>ColorGrade</h2>
     <p class="lead">A growing set of color looks for car photos and video. Video is graded frame by frame, so the look adapts as the light and scene change.</p>
   </div>
-  <div class="slices">
-    <figure style="--n:0"><img src="img/noir-1500.webp" srcset="img/noir-800.webp 800w, img/noir-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="A yellow Porsche GT4 RS at a mountain overlook, in the look Showroom Noir"><figcaption>Showroom Noir</figcaption></figure>
-    <figure style="--n:1"><img src="img/crest-1500.webp" srcset="img/crest-800.webp 800w, img/crest-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="The same car in Crest Sundown"><figcaption>Crest Sundown</figcaption></figure>
-    <figure style="--n:2"><img src="img/brickhouse-1500.webp" srcset="img/brickhouse-800.webp 800w, img/brickhouse-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="The same car in Vintage Brickhouse"><figcaption>Vintage Brickhouse</figcaption></figure>
-    <figure style="--n:3"><img src="img/magazine-1500.webp" srcset="img/magazine-800.webp 800w, img/magazine-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="The same car in Daylight Magazine"><figcaption>Daylight Magazine</figcaption></figure>
-    <figure style="--n:4"><img src="img/pch-1500.webp" srcset="img/pch-800.webp 800w, img/pch-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="The same car in PCH Sunshine"><figcaption>PCH Sunshine</figcaption></figure>
+  <div class="grades" id="grades">
+    <figure class="on"><img src="img/noir-1500.webp" srcset="img/noir-800.webp 800w, img/noir-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="A yellow Porsche GT4 RS at a mountain overlook, in the look Showroom Noir"><figcaption>Showroom Noir</figcaption></figure>
+    <figure><img src="img/crest-1500.webp" srcset="img/crest-800.webp 800w, img/crest-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="The same car in Crest Sundown"><figcaption>Crest Sundown</figcaption></figure>
+    <figure><img src="img/brickhouse-1500.webp" srcset="img/brickhouse-800.webp 800w, img/brickhouse-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="The same car in Vintage Brickhouse"><figcaption>Vintage Brickhouse</figcaption></figure>
+    <figure><img src="img/magazine-1500.webp" srcset="img/magazine-800.webp 800w, img/magazine-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="The same car in Daylight Magazine"><figcaption>Daylight Magazine</figcaption></figure>
+    <figure><img src="img/pch-1500.webp" srcset="img/pch-800.webp 800w, img/pch-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="The same car in PCH Sunshine"><figcaption>PCH Sunshine</figcaption></figure>
   </div>
   <p class="wrap built"><b>Built with</b> Claude skill, Python, NumPy, Pillow, FFmpeg</p>
 </section>
@@ -94,18 +94,17 @@
     <div>
       <h2><img src="img/vinyl-icon.svg" width="64" height="64" alt="">VinylFinder</h2>
       <p class="lead">Everywhere that sells soundtrack vinyl, and plenty more, in one place. It spots new releases, converts prices to dollars, shows what’s in stock or on pre-order, and keeps my collection and wishlist.</p>
-      <p class="lead">Then the listening part: hand it a record’s tracklist and it builds the Spotify playlist, using song lengths to pick the right version of each track.</p>
     </div>
     <video class="film vinyls" data-film="vinyl" muted loop playsinline preload="none" aria-label="A recording of VinylFinder: browsing new records from many shops, searching for Mass Effect, showing only pre-orders, then the collection and wishlist"></video>
   </div>
-  <p class="wrap built"><b>Built with</b> Claude Code, Python, Flask, SQLite, Beautiful Soup, Spotify Web API, JavaScript</p>
+  <p class="wrap built"><b>Built with</b> Claude Code, Python, Flask, SQLite, Beautiful Soup, JavaScript</p>
 </section>
 
 <section class="band place" id="placefinder">
   <div class="wrap two flip">
     <div>
       <h2><img src="img/place-icon.svg" width="64" height="64" alt="">PlaceFinder</h2>
-      <p class="lead">Apartment hunting without the twenty open tabs. It brings my saved rental searches onto one board and merges a home listed on two sites into a single card.</p>
+      <p class="lead">Home hunting without the twenty open tabs. It brings my saved rental searches onto one board and merges a home listed on two sites into a single card.</p>
       <p class="lead">It flags new listings and price drops, scores each place against my own checklist, and shows the drive to the places that matter to me.</p>
     </div>
     <video class="film places" data-film="place" muted loop playsinline preload="none" aria-label="A recording of PlaceFinder: browsing rentals, sorting by price drops, opening a home listed on two sites and scoring it against a checklist"></video>
@@ -121,6 +120,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=12"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>

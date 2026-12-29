@@ -23,6 +23,11 @@
   // Always running, except in a hidden tab. For people who asked for less motion, style.css drops the gliding and fading.
   setInterval(() => { if (!document.hidden) drive() }, EVERY);
 
+  /* ColorGrade: the whole photo changes from look to look */
+  const looks = [...$("#grades").children];
+  let look = 0;
+  setInterval(() => { if (!document.hidden) turnOn(looks, look = (look + 1) % looks.length) }, 2000);
+
   /* The recordings: the phone cut on narrow screens, playing only while in view */
   const cut = matchMedia("(max-width: 640px)").matches ? "phone" : "wide";
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
