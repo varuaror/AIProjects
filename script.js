@@ -28,30 +28,45 @@
   let look = 0;
   setInterval(() => { if (!document.hidden) turnOn(looks, look = (look + 1) % looks.length) }, 2000);
 
-  /* Vinyl Playlist Maker: two records it has really done, with the songs, times and counts it reported */
+  /* Vinyl Playlist Maker: two records it has really done. The same songs go through each step:
+     tracklist, the JSON file, the Spotify API requests, the playlist. */
   const RECORDS = [
     ["fallout", "Fallout Season 2", "Ramin Djawadi", "28 of 28 songs", [["Codex Is Clear", "1:13"], ["A Lot of Earning Potential", "3:31"], ["Stay Behind Me", "3:03"], ["Empathy Is Like Mud", "2:32"], ["Just Getting Started", "3:03"], ["Progress Marches On", "2:10"]]],
     ["witcher", "The Witcher: Season 1", "Sonya Belousova, Giona Ostinelli", "27 of 28 songs", [["Geralt Of Rivia", "1:52"], ["Toss A Coin To Your Witcher", "3:10"], ["Happy Childhoods Make For Dull Company", "3:16"], ["They're Alive", "1:42"], ["The Time of Axe and Sword Is Now", "4:57"], ["I'm Helping the Idiot", "2:45"]]]
   ];
+  const FLOW = [
+    ["Tracklist", 16, (song, time, n) => `<span>${n}. ${song}</span>`],
+    ["JSON", 18, song => `<span>{ <u>"title"</u>: "${song}" }</span>`],
+    ["Spotify API", 26, song => `<b>GET</b><span>/search?q=track:"${song}"</span>`],
+    ["Playlist", 30, (song, time, n) => `<i>${n}</i><span>${song}</span><em>${time}</em>`]
+  ];
   const maker = $("#maker");
-  let record = 0, beat = 0;
+  let record = 0, stage = 0, beat = 0;
   const lay = () => {
     const [art, name, by, , songs] = RECORDS[record];
-    maker.classList.remove("ready");
-    maker.innerHTML = `<div class="record"><div class="sleeve"><img src="img/cover-${art}.webp" width="300" height="300" alt=""></div><div><small>Tracklist</small><b>${name}</b><small>${by}</small></div><div class="play"></div></div>
-      <ol class="songs">${songs.map(([song, time], n) => `<li><i>${n + 1}</i><span>${song}</span><em>${time}</em></li>`).join("")}</ol>`;
+    maker.innerHTML = `<ol class="flow">${FLOW.map(([label]) => `<li>${label}</li>`).join("")}</ol>
+      <div class="record"><div class="sleeve"><img src="img/cover-${art}.webp" width="300" height="300" alt=""></div><div><small>${by}</small><b>${name}</b><small class="count">28 songs</small></div><div class="play"></div></div>
+      <ol class="songs">${songs.map(() => "<li></li>").join("")}</ol>`;
   };
-  lay();
-  setInterval(() => {
-    if (document.hidden) return;
-    const rows = maker.querySelectorAll("li"), row = rows[++beat - 3];   // a short look at the tracklist first
-    if (row) { row.className = "got"; row.firstChild.textContent = "✓"; }
-    if (beat === rows.length + 3) {
-      maker.classList.add("ready");
-      maker.querySelector("small").textContent = RECORDS[record][3] + " found";
+  const play = () => {
+    const [, , , found, songs] = RECORDS[record], rows = maker.querySelectorAll(".songs li");
+    if (!beat) {
+      maker.className = "maker step" + stage;
+      maker.querySelectorAll(".flow li").forEach((li, n) => li.classList.toggle("on", n <= stage));
     }
-    if (beat === rows.length + 11) { beat = 0; record = (record + 1) % RECORDS.length; lay(); }
-  }, 350);
+    if (rows[beat]) { rows[beat].className = "in"; rows[beat].innerHTML = FLOW[stage][2](...songs[beat], beat + 1); }
+    if (stage === 2) {   // each request comes back with its song
+      const back = rows[beat - 5];
+      if (back) back.insertAdjacentHTML("beforeend", "<i>✓</i>");
+      if (beat === 14) maker.querySelector(".count").textContent = found + " found";
+    }
+    rows.forEach((row, n) => { if (n === beat - 4) row.className = ""; });
+    if (++beat < FLOW[stage][1]) return;
+    beat = 0;
+    if (++stage === FLOW.length) { stage = 0; record = (record + 1) % RECORDS.length; lay(); }
+  };
+  lay(); play();
+  setInterval(() => { if (!document.hidden) play(); }, 120);
 
   /* The recordings: the phone cut on narrow screens, playing only while in view */
   const cut = matchMedia("(max-width: 640px)").matches ? "phone" : "wide";

@@ -13,3 +13,5 @@ Each section borrows its project's own look. Space Grotesk is used under the SIL
 The clips in `video/` are recordings of the guide, VinylFinder and PlaceFinder in use, each in a wide and a phone cut. Photos of the F12tdf in the guide clip: Calreyn88 (CC BY-SA 4.0), Charles (CC BY 2.0) and Arione Leonardo (CC BY-SA 4.0), all on Wikimedia Commons.
 
 `tools/lut.py` draws the ColorGrade clip from the source photos and the real LUT file. The 15 photos are by [@dbcars__](https://www.instagram.com/p/DdcWFQ0EtHl/).
+
+The `drive` clip is the last 12 seconds of a drive, before and after Crest Sundown, side by side.
