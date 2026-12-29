@@ -22,6 +22,9 @@ img{display:block;max-width:100%}
 
 /* Opening */
 .hero{padding-top:28px;padding-bottom:clamp(56px,7vw,112px)}
+.hero{position:relative;isolation:isolate}
+/* The artwork from the link preview, faded into the blue so the words stay easy to read */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/header.webp) 100% 50%/cover no-repeat;opacity:.17;-webkit-mask:linear-gradient(100deg,#0000 12%,#000 92%);mask:linear-gradient(100deg,#0000 12%,#000 92%)}
 .hero>*{max-width:1400px;margin-inline:auto}
 .name{font-weight:700;font-stretch:112%;padding:10px 0}
 .say{padding-top:clamp(64px,10vw,168px)}

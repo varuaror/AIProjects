@@ -17,3 +17,5 @@ The clips in `video/` are recordings of the guide, VinylFinder and PlaceFinder i
 The `drive` clip is the last 12 seconds of a drive, before and after Crest Sundown, side by side.
 
 Vinyl Playlist Maker shows its real matches for the Mass Effect Trilogy box set (Spacelab9). Covers belong to their owners.
+
+`tools/preview.py` draws both `preview.jpg` and `img/header.webp` (the same picture at 2x, faded behind the header).
