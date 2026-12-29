@@ -28,6 +28,31 @@
   let look = 0;
   setInterval(() => { if (!document.hidden) turnOn(looks, look = (look + 1) % looks.length) }, 2000);
 
+  /* Vinyl Playlist Maker: two records it has really done, with the songs, times and counts it reported */
+  const RECORDS = [
+    ["fallout", "Fallout Season 2", "Ramin Djawadi", "28 of 28 songs", [["Codex Is Clear", "1:13"], ["A Lot of Earning Potential", "3:31"], ["Stay Behind Me", "3:03"], ["Empathy Is Like Mud", "2:32"], ["Just Getting Started", "3:03"], ["Progress Marches On", "2:10"]]],
+    ["witcher", "The Witcher: Season 1", "Sonya Belousova, Giona Ostinelli", "27 of 28 songs", [["Geralt Of Rivia", "1:52"], ["Toss A Coin To Your Witcher", "3:10"], ["Happy Childhoods Make For Dull Company", "3:16"], ["They're Alive", "1:42"], ["The Time of Axe and Sword Is Now", "4:57"], ["I'm Helping the Idiot", "2:45"]]]
+  ];
+  const maker = $("#maker");
+  let record = 0, beat = 0;
+  const lay = () => {
+    const [art, name, by, , songs] = RECORDS[record];
+    maker.classList.remove("ready");
+    maker.innerHTML = `<div class="record"><div class="sleeve"><img src="img/cover-${art}.webp" width="300" height="300" alt=""></div><div><small>Tracklist</small><b>${name}</b><small>${by}</small></div><div class="play"></div></div>
+      <ol class="songs">${songs.map(([song, time], n) => `<li><i>${n + 1}</i><span>${song}</span><em>${time}</em></li>`).join("")}</ol>`;
+  };
+  lay();
+  setInterval(() => {
+    if (document.hidden) return;
+    const rows = maker.querySelectorAll("li"), row = rows[++beat - 3];   // a short look at the tracklist first
+    if (row) { row.className = "got"; row.firstChild.textContent = "✓"; }
+    if (beat === rows.length + 3) {
+      maker.classList.add("ready");
+      maker.querySelector("small").textContent = RECORDS[record][3] + " found";
+    }
+    if (beat === rows.length + 11) { beat = 0; record = (record + 1) % RECORDS.length; lay(); }
+  }, 350);
+
   /* The recordings: the phone cut on narrow screens, playing only while in view */
   const cut = matchMedia("(max-width: 640px)").matches ? "phone" : "wide";
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -1,6 +1,6 @@
 # AI projects
 
-Varun Arora's portfolio of AI projects: My Driving, 20 Years of Maranello, ColorGrade, VinylFinder and PlaceFinder.
+Varun Arora's portfolio of AI projects: My Driving, 20 Years of Maranello, ColorGrade, PlaceFinder, VinylFinder and Vinyl Playlist Maker.
 
 https://varuaror.github.io/AIProjects/
 

@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Roboto+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to the projects</a>
@@ -89,17 +89,6 @@
   <p class="wrap built"><b>Built with</b> Claude skill, Python, NumPy, Pillow, FFmpeg</p>
 </section>
 
-<section class="band vinyl" id="vinylfinder">
-  <div class="wrap two">
-    <div>
-      <h2><img src="img/vinyl-icon.svg" width="64" height="64" alt="">VinylFinder</h2>
-      <p class="lead">Everywhere that sells soundtrack vinyl, and plenty more, in one place. It spots new releases, converts prices to dollars, shows what’s in stock or on pre-order, and keeps my collection and wishlist.</p>
-    </div>
-    <video class="film vinyls" data-film="vinyl" muted loop playsinline preload="none" aria-label="A recording of VinylFinder: browsing new records from many shops, searching for Mass Effect, showing only pre-orders, then the collection and wishlist"></video>
-  </div>
-  <p class="wrap built"><b>Built with</b> Claude Code, Python, Flask, SQLite, Beautiful Soup, JavaScript</p>
-</section>
-
 <section class="band place" id="placefinder">
   <div class="wrap two flip">
     <div>
@@ -112,6 +101,28 @@
   <p class="wrap built"><b>Built with</b> Claude Code, Python, Flask, SQLite, Playwright, a Chrome extension, JavaScript</p>
 </section>
 
+<section class="band vinyl" id="vinylfinder">
+  <div class="wrap two">
+    <div>
+      <h2><img src="img/vinyl-icon.svg" width="64" height="64" alt="">VinylFinder</h2>
+      <p class="lead">Everywhere that sells soundtrack vinyl, and plenty more, in one place. It spots new releases, converts prices to dollars, shows what’s in stock or on pre-order, and keeps my collection and wishlist.</p>
+    </div>
+    <video class="film vinyls" data-film="vinyl" muted loop playsinline preload="none" aria-label="A recording of VinylFinder: browsing new records from many shops, searching for Mass Effect, showing only pre-orders, then the collection and wishlist"></video>
+  </div>
+  <p class="wrap built"><b>Built with</b> Claude Code, Python, Flask, SQLite, Beautiful Soup, JavaScript</p>
+</section>
+
+<section class="band playlist" id="vinylplaylistmaker">
+  <div class="wrap two flip">
+    <div>
+      <h2><img src="img/playlist-icon.svg" width="64" height="64" alt="">Vinyl Playlist Maker</h2>
+      <p class="lead">Quick Spotify playlists for the vinyl I buy. I paste in a record’s tracklist, and it finds each song and builds the playlist in the same order.</p>
+    </div>
+    <div class="maker" id="maker" role="img" aria-label="Two real examples, Fallout Season 2 and The Witcher Season 1: each song on the record is found on Spotify, then the playlist is ready"></div>
+  </div>
+  <p class="wrap built"><b>Built with</b> Claude Code, Python, Spotify Web API</p>
+</section>
+
 </main>
 
 <footer class="band foot">
@@ -120,6 +131,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=13"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>

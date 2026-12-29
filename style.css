@@ -32,8 +32,8 @@ img{display:block;max-width:100%}
 .driving .built b{color:#f6f4f2}
 .driving{--route:#b99bff;--road:#413f48;--muted:#cbc8ce;background:#242327;color:#f6f4f2;font-family:-apple-system,system-ui,"Segoe UI",sans-serif}
 .driving :is(h2,.scenes b,.built b){font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-stretch:normal;letter-spacing:-.01em}
-.driving h2,.vinyl h2,.place h2{display:flex;align-items:center;gap:18px;font-size:clamp(38px,5.6vw,80px)}
-.driving h2 img,.vinyl h2 img,.place h2 img{width:1.05em;height:1.05em;border-radius:23%}
+.driving h2,.vinyl h2,.place h2,.playlist h2{display:flex;align-items:center;gap:18px;font-size:clamp(38px,5.6vw,80px)}
+.driving h2 img,.vinyl h2 img,.place h2 img,.playlist h2 img{flex:none;width:1.05em;height:1.05em;border-radius:23%}
 .driving .lead,.driving .built{color:var(--muted)}
 .driving .go{background:#d32f2f;color:#fff;border-radius:99px;margin-left:46px}
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,96px);align-items:center}
@@ -69,12 +69,33 @@ img{display:block;max-width:100%}
 .grades figcaption{position:absolute;inset:auto 0 0;padding:56px 20px 16px;color:#fff;font-weight:700;font-size:clamp(18px,1.8vw,24px);line-height:1.2;background:linear-gradient(transparent,#000b)}
 
 /* VinylFinder and PlaceFinder: each app's own colors */
-.vinyl,.place{font-family:-apple-system,system-ui,"Segoe UI",sans-serif}
-.vinyl h2,.place h2{font-size:clamp(38px,5.6vw,80px);font-stretch:normal;font-weight:750}
+.vinyl,.place,.playlist{font-family:-apple-system,system-ui,"Segoe UI",sans-serif}
+.vinyl h2,.place h2,.playlist h2{font-size:clamp(38px,5.6vw,80px);font-stretch:normal;font-weight:750}
 .place h2 img{width:.8em;height:.8em;border-radius:0}
 .vinyl{background:#141413;color:#eeebe4}
 .vinyl :is(.lead,.built){color:#c9c4ba}.vinyl .built b{color:#eeebe4}
 .place{background:#0f766e;color:#fff}
+
+/* Vinyl Playlist Maker: Spotify's green and black. script.js fills in the songs and ticks them off. */
+.playlist{background:#1ed760;color:#0c1a11}
+.playlist h2{font-size:clamp(36px,4.6vw,66px)}
+.maker{width:100%;max-width:640px;margin-inline:auto;padding:clamp(16px,2.4vw,28px);border-radius:14px;background:#121212;color:#fff;font-size:16px;box-shadow:0 24px 60px #0005}
+.record{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;margin-bottom:18px}
+.sleeve{--s:clamp(96px,10vw,140px);position:relative;width:var(--s);margin-right:calc(var(--s)*.36)}
+.sleeve img{position:relative;width:100%;height:auto;border-radius:4px;box-shadow:0 4px 18px #000a}
+.sleeve::before{content:"";position:absolute;inset:3%;border-radius:50%;background:radial-gradient(circle,#121212 0 4%,#1ed760 4.5% 17%,#0000 17.5%),repeating-radial-gradient(circle,#070707 0 2px,#2a2a2a 2.5px 3px);transform:translateX(34%);animation:spin 3s linear infinite}
+@keyframes spin{from{transform:translateX(34%) rotate(0)}to{transform:translateX(34%) rotate(1turn)}}
+.record small,.songs{color:#b3b3b3}
+.record small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.record b{display:block;font-size:clamp(20px,2vw,27px);line-height:1.15;margin:3px 0 6px}
+.play{width:52px;height:52px;border-radius:50%;background:#1ed760 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") 54% 50%/52% no-repeat;transform:scale(0)}
+.ready .play{transform:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.songs{list-style:none;margin:0;padding:0}
+.songs li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid #2a2a2a}
+.songs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.songs i{font-style:normal;text-align:center}
+.songs em{font-style:normal;font-variant-numeric:tabular-nums;opacity:0}
+.songs .got{color:#fff}.songs .got i{color:#1ed760}.songs .got em{color:#b3b3b3;opacity:1}
 
 /* Recordings of the real thing. script.js picks the wide or the phone cut. */
 .film{display:block;width:100%;height:auto;border-radius:12px;background:#0003;box-shadow:0 0 0 1px #8884,0 24px 60px #0005}
@@ -85,7 +106,7 @@ img{display:block;max-width:100%}
 .foot{background:#1c2745;padding-block:clamp(44px,5vw,72px)}
 .big{font-size:clamp(30px,3.6vw,48px)}
 
-@media(min-width:861px){.vinyl .two{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.flip>.film{order:-1}}
+@media(min-width:861px){.vinyl .two{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.flip>:last-child{order:-1}}
 @media(max-width:860px){
   .grades{aspect-ratio:1.3}
   .grades img{object-position:50% 78%}
@@ -93,5 +114,5 @@ img{display:block;max-width:100%}
   .phone{width:min(82%,300px)}
   .driving .go{margin-left:0}
 }
-@media(max-width:640px){.film{aspect-ratio:7/8;max-width:440px;margin-inline:auto}.guide{aspect-ratio:390/560}}
+@media(max-width:640px){.record{gap:10px;height:96px}.sleeve{--s:80px}.record b{font-size:18px}.play{width:38px;height:38px}.maker{font-size:15px}.songs li:nth-child(n+6){display:none}.film{aspect-ratio:7/8;max-width:440px;margin-inline:auto}.guide{aspect-ratio:390/560}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
