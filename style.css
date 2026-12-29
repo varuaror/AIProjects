@@ -1,4 +1,4 @@
-/* Each grade sets the page: ground, ink, accent, and the ink that sits on the accent. */
+/* Each grade sets the ColorGrade section, and nothing else: ground, ink, accent, and the ink that sits on the accent. */
 :root{--ground:#7cc7df;--ink:#06232d;--accent:#ffdc14;--on:#1a1800}
 [data-grade=noir]{--ground:#171417;--ink:#f4efec;--accent:#f26a21;--on:#1c0b00}
 [data-grade=crest]{--ground:#0d1433;--ink:#f3f2ec;--accent:#f8c21c;--on:#1c1500}
@@ -7,10 +7,10 @@
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;transition:background-color .5s,color .5s}
+body{margin:0;background:#0d1433;color:#f3f2ec;font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}
 h1,h2,.big{font-weight:800;font-stretch:125%;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
-h1{font-size:clamp(42px,8.6vw,132px)}
+h1{font-size:clamp(34px,9.3vw,132px)}
 h2{font-size:clamp(34px,5vw,72px)}
 a{color:inherit;text-underline-offset:.22em}
 img{display:block;max-width:100%}
@@ -83,6 +83,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hint{margin-top:12px;font-size:15px;color:var(--mute)}
 
 /* ColorGrade: one car, five looks */
+.colorgrade{background:var(--ground);color:var(--ink)}
 .slices{position:relative;width:min(100%,1400px);aspect-ratio:2.15;margin:clamp(36px,4vw,56px) auto 0}
 .slices button{position:absolute;inset:0;padding:0;border:0;background:none;clip-path:inset(0 calc(100% - (var(--n) + 1)*20%) 0 calc(var(--n)*20%))}
 .slices img{width:100%;height:100%;object-fit:cover;object-position:50% 74%;transition:transform .5s}

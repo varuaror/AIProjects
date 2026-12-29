@@ -2,13 +2,13 @@
   const $ = s => document.querySelector(s);
   const html = document.documentElement;
 
-  // key, name, description, page color
+  // key, name, description
   const GRADES = [
-    ["noir", "Showroom Noir", "Dark and moody, with deep cool blacks and muted greens. Best for garages, night and overcast days.", "#171417"],
-    ["crest", "Crest Sundown", "Deep dusk: gold yellows, cobalt blues, inky blacks and a quiet navy sky. Best for sunset and dark roads.", "#0d1433"],
-    ["brickhouse", "Vintage Brickhouse", "Faded film, with teal-charcoal blacks and golden midtones. Best for brick, city streets and classic cars.", "#23383b"],
-    ["magazine", "Daylight Magazine", "Crisp, high-contrast sun with slate-blue skies and golden yellow. Best for hard daylight and mountains.", "#33446f"],
-    ["pch", "PCH Sunshine", "Bright, clean coastal daylight with a cyan sky and warm asphalt. Best for blue skies and open road.", "#7cc7df"]
+    ["noir", "Showroom Noir", "Dark and moody, with deep cool blacks and muted greens. Best for garages, night and overcast days."],
+    ["crest", "Crest Sundown", "Deep dusk: gold yellows, cobalt blues, inky blacks and a quiet navy sky. Best for sunset and dark roads."],
+    ["brickhouse", "Vintage Brickhouse", "Faded film, with teal-charcoal blacks and golden midtones. Best for brick, city streets and classic cars."],
+    ["magazine", "Daylight Magazine", "Crisp, high-contrast sun with slate-blue skies and golden yellow. Best for hard daylight and mountains."],
+    ["pch", "PCH Sunshine", "Bright, clean coastal daylight with a cyan sky and warm asphalt. Best for blue skies and open road."]
   ];
 
   const GUIDE = "https://ladrivestuff.github.io/20YearsOfMaranello/";
@@ -27,14 +27,13 @@
   const file = (key, w) => `img/${key}-${w}.webp`;
   const set = key => `${file(key, 800)} 800w, ${file(key, 1500)} 1500w`;
 
-  /* Grades: picking a slice changes the page colors */
+  /* Grades: picking a slice changes the colors of its section */
   $("#slices").innerHTML = GRADES.map(([key, name], n) =>
     `<button type="button" data-key="${key}" style="--n:${n}"><img src="${file(key, 1500)}" srcset="${set(key)}" sizes="100vw" loading="lazy" alt=""><span>${name}</span></button>`).join("");
 
   const paint = key => {
-    const [, name, about, color] = GRADES.find(g => g[0] === key);
+    const [, name, about] = GRADES.find(g => g[0] === key);
     html.dataset.grade = key;
-    $("meta[name=theme-color]").content = color;
     document.querySelectorAll("[data-key]").forEach(b => b.setAttribute("aria-pressed", b.dataset.key === key));
     $("#look").innerHTML = `<b>${name}.</b> ${about}`;
   };
