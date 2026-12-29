@@ -20,4 +20,4 @@ Vinyl Playlist Maker shows its real matches for the Mass Effect Trilogy box set 
 
 `tools/preview.py` draws both `preview.jpg` and `img/header.webp` (the same picture at 2x, faded behind the header).
 
-The F8 photos are AI-generated: prompts by Claude, images by Gemini. The prompts in the demo are the ones that were sent.
+The F8 photos are AI-generated: prompts by Claude, images by Gemini. The prompts in the demo are the ones that were sent, two of them shortened, and the shot that was redone plays first although it was made last.

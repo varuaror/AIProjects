@@ -1,20 +1,23 @@
 {
   const $ = s => document.querySelector(s);
 
-  /* Every demo starts from its beginning once most of it is in view, and goes back to the beginning when it has left. */
-  const demo = (box, start, reset) => {
+  /* Every demo starts from its beginning once most of it is in view, and goes back to the beginning when it has left.
+     Where the words come first and the picture sits below them, "whole" is the part of the page that holds both. */
+  const demo = (box, start, reset, whole = box) => {
     let on = false;
+    const stop = () => { if (on) { on = false; reset(); } };
     new IntersectionObserver(seen => {
       const { isIntersecting, intersectionRect: r, boundingClientRect: b, rootBounds } = seen[seen.length - 1];
       const most = r.height >= .6 * Math.min(b.height, rootBounds ? rootBounds.height : innerHeight);
       if (!on && isIntersecting && most) { on = true; start(); }
-      else if (on && !isIntersecting) { on = false; reset(); }
+      else if (whole === box && !isIntersecting) stop();
     }, { threshold: Array.from({ length: 21 }, (_, n) => n / 20) }).observe(box);
+    if (whole !== box) new IntersectionObserver(seen => { if (!seen[seen.length - 1].isIntersecting) stop(); }).observe(whole);
   };
   /* For the demos made of steps: one step every so often, but not in a hidden tab */
-  const stepped = (box, every, next, reset) => {
+  const stepped = (box, every, next, reset, whole) => {
     let timer;
-    demo(box, () => { timer = setInterval(() => { if (!document.hidden) next(); }, every); }, () => { clearInterval(timer); reset(); });
+    demo(box, () => { timer = setInterval(() => { if (!document.hidden) next(); }, every); }, () => { clearInterval(timer); reset(); }, whole);
   };
 
   /* My Driving: the three steps play by themselves, one every 1.5 seconds */
@@ -37,24 +40,24 @@
   };
   new ResizeObserver(park).observe(list);
   // For people who asked for less motion, style.css drops the gliding and fading.
-  stepped($("#phone"), EVERY, () => show((step + 1) % steps.length), () => show(0));
+  stepped(list, EVERY, () => show((step + 1) % steps.length), () => show(0), list.closest(".two"));
 
   /* ColorGrade: the whole photo changes from look to look */
   const looks = [...$("#grades").children];
   let look = 0;
   stepped($("#grades"), 2000, () => turnOn(looks, look = (look + 1) % looks.length), () => turnOn(looks, look = 0));
 
-  /* Agent-to-agent photos: the real F8 shoot, word for word. One request, the prompts Claude typed into Gemini, the renders,
-     and the check that sent the fifth shot back. Who is talking, the words, the picture they lead to, its place in the set. */
+  /* Agent-to-agent photos: the real F8 shoot. One request, the prompts Claude typed into Gemini, the renders, and the check
+     that sent one back. That one was the last of the five; it plays first here to make the point early, and "…" marks what was cut. Who is talking, the words, the picture they lead to, its place in the set. */
   const SHOOT = [
     ["Me", "Can you generate me a 5-image photoshoot set for: F8 in white with the Italian stripes down the middle with red interior"],
-    ["Claude", "Generate an image: Photorealistic automotive photograph of a Ferrari F8 Tributo coupe in gloss white (Bianco Avus). A narrow Italian tricolore stripe, green, white and red in equal bands, with thin dark gray pinstripes on both edges of the white band, runs down the exact center of the car from the nose over the hood, roof and engine cover. Rich red leather interior visible through the glass. Silver forged wheels, yellow brake calipers. Low front three-quarter view on an empty coastal highway, bright late-morning sun, cyan sky, ocean behind. 50mm lens, crisp reflections, accurate factory body proportions, no text, no people. Landscape 3:2.", "1", 0],
-    ["Claude", "Generate a new image of the same exact car as the image above: same white paint, same green, white and red center stripe with thin gray pinstripes, same wheels, same red interior. High view from directly in front, looking down the center line, with the stripe running unbroken from nose to roof. Dark clean asphalt, symmetrical composition, soft overcast light, 35mm lens. Photorealistic, no text, no people. Landscape 3:2.", "2", 1],
-    ["Claude", "Generate a new image of the same exact car as the first image in this chat: same white paint, same green, white and red center stripe with thin gray pinstripes, same wheels, same red interior. Low rear three-quarter view in a dark concrete showroom, one large overhead softbox tracing the roofline, the F8 Tributo’s four round tail lights glowing, louvered clear engine cover with the stripe continuing over it. Deep blacks, muted tones, 85mm lens. Photorealistic, no text, no people. Landscape 3:2.", "3", 2],
-    ["Claude", "Generate a new image of the same exact car as the first image in this chat, driver’s door open, camera at door height looking into the cabin. Rich red leather seats, door panels and lower dash, black upper dash, carbon fiber trim, Ferrari F8 Tributo flat-bottom steering wheel with paddle shifters, white door edge in the foreground. Soft window light, 35mm lens, visible leather grain and stitching. Photorealistic, no people. Landscape 3:2.", "4", 3],
-    ["Claude", "Generate a new image of the same exact car as the first image in this chat: same white paint, same green, white and red center stripe with thin gray pinstripes, same wheels, same red interior. It is driving on a winding canyon road at golden hour. Side-on tracking shot with a slight front angle, car sharp, wheels spinning, background and road in motion blur. Warm backlight along the roofline, stripe visible on hood and roof, red interior visible through the side window, driver only a dark silhouette. 70mm lens. Photorealistic, no text. Landscape 3:2.", "5a", 4],
-    ["Claude", "The light is lovely, but the car looks nearly parked and the stripe looks faded. I’d redo number 5 with stronger motion blur and a bolder stripe."],
-    ["Claude", "Generate a new image of the same exact car as the first image in this chat, moving fast. Panning photograph at 1/30 second shutter speed: the car body is sharp, the wheel spokes are blurred into spinning discs, and the road, guardrail and canyon hillside are smeared into strong horizontal motion streaks. Front three-quarter tracking view from a slightly raised camera car, so the bold, saturated green, white and red center stripe is clearly visible on the hood and roof, at the same width and color as in the first image. Same gloss white paint, silver wheels, yellow calipers and red interior, with a driver as a dark silhouette behind the wheel. Winding canyon road at golden hour, warm backlight along the roofline. Photorealistic, no text. Landscape 3:2.", "5", 4]
+    ["Claude", "… same white paint, same green, white and red center stripe with thin gray pinstripes, same wheels, same red interior. It is driving on a winding canyon road at golden hour. Side-on tracking shot with a slight front angle, car sharp, wheels spinning, background and road in motion blur. Warm backlight along the roofline, stripe visible on hood and roof, red interior visible through the side window, driver only a dark silhouette. 70mm lens. Photorealistic, no text. Landscape 3:2.", "5a", 0],
+    ["Claude", "The light is lovely, but the car looks nearly parked and the stripe looks faded. I’d redo it with stronger motion blur and a bolder stripe."],
+    ["Claude", "… moving fast. Panning photograph at 1/30 second shutter speed: the car body is sharp, the wheel spokes are blurred into spinning discs, and the road, guardrail and canyon hillside are smeared into strong horizontal motion streaks. Front three-quarter tracking view from a slightly raised camera car, so the bold, saturated green, white and red center stripe is clearly visible on the hood and roof … Same gloss white paint, silver wheels, yellow calipers and red interior, with a driver as a dark silhouette behind the wheel. Winding canyon road at golden hour, warm backlight along the roofline. Photorealistic, no text. Landscape 3:2.", "5", 0],
+    ["Claude", "Generate an image: Photorealistic automotive photograph of a Ferrari F8 Tributo coupe in gloss white (Bianco Avus). A narrow Italian tricolore stripe, green, white and red in equal bands, with thin dark gray pinstripes on both edges of the white band, runs down the exact center of the car from the nose over the hood, roof and engine cover. Rich red leather interior visible through the glass. Silver forged wheels, yellow brake calipers. Low front three-quarter view on an empty coastal highway, bright late-morning sun, cyan sky, ocean behind. 50mm lens, crisp reflections, accurate factory body proportions, no text, no people. Landscape 3:2.", "1", 1],
+    ["Claude", "Generate a new image of the same exact car as the image above: same white paint, same green, white and red center stripe with thin gray pinstripes, same wheels, same red interior. High view from directly in front, looking down the center line, with the stripe running unbroken from nose to roof. Dark clean asphalt, symmetrical composition, soft overcast light, 35mm lens. Photorealistic, no text, no people. Landscape 3:2.", "2", 2],
+    ["Claude", "Generate a new image of the same exact car as the first image in this chat: same white paint, same green, white and red center stripe with thin gray pinstripes, same wheels, same red interior. Low rear three-quarter view in a dark concrete showroom, one large overhead softbox tracing the roofline, the F8 Tributo’s four round tail lights glowing, louvered clear engine cover with the stripe continuing over it. Deep blacks, muted tones, 85mm lens. Photorealistic, no text, no people. Landscape 3:2.", "3", 3],
+    ["Claude", "Generate a new image of the same exact car as the first image in this chat, driver’s door open, camera at door height looking into the cabin. Rich red leather seats, door panels and lower dash, black upper dash, carbon fiber trim, Ferrari F8 Tributo flat-bottom steering wheel with paddle shifters, white door edge in the foreground. Soft window light, 35mm lens, visible leather grain and stitching. Photorealistic, no people. Landscape 3:2.", "4", 4]
   ];
   const shoot = $("#shoot"), sizes = "(max-width: 860px) 92vw, 800px";
   const picture = n => `<img src="img/f8-${n}-640.webp" srcset="img/f8-${n}-640.webp 640w, img/f8-${n}.webp 1248w" sizes="${sizes}" width="1248" height="832" loading="lazy" alt="">`;
@@ -75,7 +78,7 @@
   };
   const shootOn = () => {
     const [name, , n, place] = SHOOT[line], words = lines[line][1];
-    const type = n ? (line === 1 ? 26 : 16) : 14, wait = n ? 9 : 0, hold = line === SHOOT.length - 1 ? 40 : n ? 13 : 16;
+    const type = line ? 12 : 10, wait = n ? 8 : 0, hold = line === SHOOT.length - 1 ? 40 : line === 2 ? 20 : line === 3 ? 18 : n ? 11 : 8;
     if (!tick) { speaks(name); turnOn(lines.map(l => l[0]), line); }
     if (tick <= type) words.forEach((w, i) => w.classList.toggle("on", i < words.length * tick / type));
     if (n && tick === type) { speaks("Gemini"); frame.classList.add("busy"); turnOn(strip, place); }
