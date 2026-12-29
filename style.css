@@ -30,10 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Opening */
 .hero{padding-top:28px;padding-bottom:clamp(56px,7vw,112px)}
 .hero>*{max-width:1400px;margin-inline:auto}
-nav{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
-nav strong{margin-right:auto;font-stretch:112%}
-nav a{padding:10px 0;text-decoration:none}
-nav a:hover{text-decoration:underline}
+.name{font-weight:700;font-stretch:112%;padding:10px 0}
 .say{padding-top:clamp(64px,10vw,168px)}
 .say p{font-size:clamp(19px,2vw,28px);line-height:1.4;max-width:44ch;margin-top:clamp(20px,2.4vw,36px)}
 
@@ -95,14 +92,14 @@ nav a:hover{text-decoration:underline}
 .look{margin-top:18px;font-size:18px}
 .look b{font-stretch:112%}
 
-.foot{border-top:1.5px solid color-mix(in srgb,currentColor 30%,transparent);padding-block:clamp(44px,5vw,72px)}
+/* The footer keeps its color whichever grade is picked */
+.foot{background:#0f1013;color:#f2f2f0;padding-block:clamp(44px,5vw,72px)}
 .big{font-size:clamp(30px,3.6vw,48px)}
 .foot a{display:inline-block;padding:10px 0;margin-right:24px}
 .foot p{margin-top:12px}
 .small{font-size:14px;max-width:70ch}
 
 @media(max-width:860px){
-  nav a{display:none}
   .two{grid-template-columns:minmax(0,1fr)}
   .phone{width:min(82%,300px)}
   .years{min-width:640px}

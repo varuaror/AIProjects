@@ -54,7 +54,7 @@
     const on = list.querySelector(".on");
     list.style.setProperty("--y", on.offsetTop + on.offsetHeight / 2 + "px");
   };
-  let step = 0, clock, brake;
+  let step = 0, brake;
   const drive = () => {
     step = (step + 1) % steps.length;
     turnOn(steps, step);
@@ -65,12 +65,8 @@
     if (step === 2) brake = setTimeout(() => turnOn(screens, 3), EVERY / 2);
   };
   new ResizeObserver(park).observe(list);
-  // It only runs while it can be seen, and not for people who asked for less motion.
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-    new IntersectionObserver(([seen]) => {
-      clearInterval(clock);
-      if (seen.isIntersecting) clock = setInterval(drive, EVERY);
-    }, { threshold: .2 }).observe(list.closest(".two"));
+  // Always running, except in a hidden tab. For people who asked for less motion, style.css drops the gliding and fading.
+  setInterval(() => { if (!document.hidden) drive() }, EVERY);
 
   /* Maranello: the guide's timeline, every bar a link */
   const at = y => (y - FROM) / (TO - FROM) * 100;
