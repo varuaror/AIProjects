@@ -19,11 +19,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://varuaror.github.io/AIProjects/preview.jpg?v=3">
 <link rel="canonical" href="https://varuaror.github.io/AIProjects/">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="apple-touch-icon.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Roboto+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to the projects</a>
@@ -32,7 +34,7 @@
   <p class="name">Varun Arora</p>
   <div class="say">
     <h1>What I’m building with AI</h1>
-    <p>Over a decade of engineering, a passion for product, and AI on the accelerator.</p>
+    <p>Over a decade in engineering, now using AI to fast-track the ideas I love outside of work.</p>
   </div>
 </header>
 
@@ -68,11 +70,7 @@
     </div>
     <a class="go" href="https://ladrivestuff.github.io/20YearsOfMaranello/">Open the guide</a>
   </div>
-  <div class="wrap">
-    <p class="key"><span class="v8">V8</span><span class="v12">V12</span><span class="v6">V6 hybrid</span><span class="ev">Electric</span></p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Ferrari model families by production years"><div class="years" id="years"></div></div>
-    <p class="hint">Pick a car to open its page in the guide.</p>
-  </div>
+  <video class="film guide" data-film="guide" muted loop playsinline preload="none" aria-label="A recording of the guide: opening a car from the timeline, looking around it, switching to miles per hour, its price over time, then sorting every car by power"></video>
   <p class="wrap built"><b>Built with</b> Claude Code, JavaScript, HTML, CSS, Node.js</p>
 </section>
 
@@ -96,10 +94,10 @@
   <div class="wrap two">
     <div>
       <h2><img src="img/vinyl-icon.svg" width="64" height="64" alt="">VinylFinder</h2>
-      <p class="lead">Every record shop I follow, in one place. It spots new releases, converts prices to dollars, shows what’s in stock or on pre-order, and keeps my collection and wishlist.</p>
+      <p class="lead">Everywhere that sells soundtrack vinyl, and plenty more, in one place. It spots new releases, converts prices to dollars, shows what’s in stock or on pre-order, and keeps my collection and wishlist.</p>
       <p class="lead">Then the listening part: hand it a record’s tracklist and it builds the Spotify playlist, using song lengths to pick the right version of each track.</p>
     </div>
-    <div class="demo vf" id="vf" role="img" aria-label="Demo with sample records: a new release appears, is added to the collection, and its tracklist becomes a Spotify playlist"></div>
+    <video class="film vinyls" data-film="vinyl" muted loop playsinline preload="none" aria-label="A recording of VinylFinder: browsing new records from many shops, searching for Mass Effect, showing only pre-orders, then the collection and wishlist"></video>
   </div>
   <p class="wrap built"><b>Built with</b> Claude Code, Python, Flask, SQLite, Beautiful Soup, Spotify Web API, JavaScript</p>
 </section>
@@ -111,7 +109,7 @@
       <p class="lead">Apartment hunting without the twenty open tabs. It brings my saved rental searches onto one board and merges a home listed on two sites into a single card.</p>
       <p class="lead">It flags new listings and price drops, scores each place against my own checklist, and shows the drive to the places that matter to me.</p>
     </div>
-    <div class="demo pf" id="pf" role="img" aria-label="Demo with sample listings: the same home from two sites becomes one card, its rent drops, and it is scored against a checklist with drive times"></div>
+    <video class="film places" data-film="place" muted loop playsinline preload="none" aria-label="A recording of PlaceFinder: browsing rentals, sorting by price drops, opening a home listed on two sites and scoring it against a checklist"></video>
   </div>
   <p class="wrap built"><b>Built with</b> Claude Code, Python, Flask, SQLite, Playwright, a Chrome extension, JavaScript</p>
 </section>
@@ -124,6 +122,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=11"></script>
+<script src="script.js?v=12"></script>
 </body>
 </html>
