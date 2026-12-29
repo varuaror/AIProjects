@@ -70,7 +70,7 @@ img{display:block;max-width:100%}
 .grades figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 0s .6s}
 .grades .on{opacity:1;z-index:1;transition:opacity .6s}
 .grades img{width:100%;height:100%;object-fit:cover;object-position:50% 74%}
-.grades figcaption{position:absolute;inset:auto 0 0;padding:56px 20px 16px;color:#fff;font-weight:700;font-size:clamp(18px,1.8vw,24px);line-height:1.2;background:linear-gradient(transparent,#000b)}
+.grades figcaption{position:absolute;inset:auto 0 0;padding:56px 20px 34px;color:#fff;font-weight:700;font-size:clamp(18px,1.8vw,24px);line-height:1.2;background:linear-gradient(transparent,#000b)}
 
 /* Agent-to-agent photos: the red leather of the car in the demo. script.js plays the shoot. */
 .agents{background:#80191e;color:#fff}
@@ -97,6 +97,13 @@ img{display:block;max-width:100%}
 .strip li{aspect-ratio:3/2;border-radius:5px;overflow:hidden;background:#2a2021}
 .strip .on{outline:2px solid #ff5a52}
 .strip img{width:100%;height:100%;object-fit:cover}
+.bars{position:absolute;inset:auto 20px 18px;z-index:2;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;list-style:none;margin:0;padding:0}
+.bars li{height:4px;border-radius:4px;overflow:hidden;background:#ffffff59}
+.bars li::after{content:"";display:block;height:100%;border-radius:4px;background:#fff;transform:scaleX(0);transform-origin:0 0}
+.bars .done::after{transform:none}
+.playing .bars .on::after{animation:fill 2s linear both}
+@keyframes fill{to{transform:none}}
+@media(prefers-reduced-motion:reduce){.bars .on::after{transform:none}}
 
 /* VinylFinder and PlaceFinder: each app's own colors */
 .vinyl,.place,.playlist{font-family:-apple-system,system-ui,"Segoe UI",sans-serif}

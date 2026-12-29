@@ -17,7 +17,7 @@
   /* For the demos made of steps: one step every so often, but not in a hidden tab */
   const stepped = (box, every, next, reset, whole) => {
     let timer;
-    demo(box, () => { timer = setInterval(() => { if (!document.hidden) next(); }, every); }, () => { clearInterval(timer); reset(); }, whole);
+    demo(box, () => { box.classList.add("playing"); timer = setInterval(() => { if (!document.hidden) next(); }, every); }, () => { box.classList.remove("playing"); clearInterval(timer); reset(); }, whole);
   };
 
   /* My Driving: the three steps play by themselves, one every 1.5 seconds */
@@ -44,8 +44,13 @@
 
   /* ColorGrade: the whole photo changes from look to look */
   const looks = [...$("#grades").children];
+  // One bar per look: the current one fills up until the photo changes
+  $("#grades").insertAdjacentHTML("beforeend", `<ol class="bars" aria-hidden="true">${"<li></li>".repeat(looks.length)}</ol>`);
+  const bars = [...$("#grades .bars").children];
   let look = 0;
-  stepped($("#grades"), 2000, () => turnOn(looks, look = (look + 1) % looks.length), () => turnOn(looks, look = 0));
+  const wear = n => { look = n; turnOn(looks, n); turnOn(bars, n); bars.forEach((bar, i) => bar.classList.toggle("done", i < n)); };
+  wear(0);
+  stepped($("#grades"), 2000, () => wear((look + 1) % looks.length), () => wear(0));
 
   /* Agent-to-agent photos: the real F8 shoot. One request, the prompts Claude typed into Gemini, the renders, and the check
      that sent one back. That one was the last of the five; it plays first here to make the point early, and "…" marks what was cut. Who is talking, the words, the picture they lead to, its place in the set. */
