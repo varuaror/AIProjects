@@ -1,0 +1,138 @@
+/* Each grade sets the page: ground, ink, accent, and the ink that sits on the accent. */
+:root{--ground:#7cc7df;--ink:#06232d;--accent:#ffdc14;--on:#1a1800}
+[data-grade=noir]{--ground:#171417;--ink:#f4efec;--accent:#f26a21;--on:#1c0b00}
+[data-grade=crest]{--ground:#0d1433;--ink:#f3f2ec;--accent:#f8c21c;--on:#1c1500}
+[data-grade=brickhouse]{--ground:#23383b;--ink:#f1ecdf;--accent:#e6b23c;--on:#1b1400}
+[data-grade=magazine]{--ground:#33446f;--ink:#f7f8fc;--accent:#ffd60a;--on:#1a1700}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;transition:background-color .5s,color .5s}
+h1,h2,h3,p{margin:0}
+h1,h2,.big{font-weight:800;font-stretch:125%;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(35px,4.7vw,72px)}
+h2{font-size:clamp(34px,5vw,72px)}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+a{color:inherit;text-underline-offset:.22em}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.skip{position:absolute;left:-999px;z-index:9}
+.skip:focus{left:12px;top:12px;padding:10px 14px;background:#fff;color:#111}
+
+.band{padding:clamp(64px,8vw,124px) max(5vw,18px);transition:background-color .5s,color .5s}
+.wrap{max-width:1400px;margin-inline:auto}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:60ch;margin-top:20px}
+.go{display:inline-block;padding:15px 26px;border-radius:4px;background:var(--accent);color:var(--on);font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .5s,color .5s}
+.go:hover{text-decoration:underline}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,64px);margin-top:clamp(44px,5vw,72px)}
+
+/* Opening */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100svh,1080px)}
+.pitch{grid-area:1/1;display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:28px clamp(24px,4vw,72px) 36px max(5vw,18px,(100vw - 1400px)/2)}
+.shot{grid-area:1/2;position:relative;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.shot img.in{animation:fade .5s both}
+@keyframes fade{from{opacity:0}}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
+nav strong{margin-right:auto;font-stretch:112%}
+nav a{padding:10px 0;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.say p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:36ch;margin-top:22px}
+.picker p{max-width:44ch;margin-bottom:12px}
+.grades{display:flex;flex-wrap:wrap;gap:8px}
+.grades button{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 8px;background:none;border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:4px;font-size:15px}
+.grades button:hover{border-color:currentColor}
+.grades button[aria-pressed=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.grades i{width:26px;height:26px;border-radius:2px;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+
+/* My Driving: colors, type and shapes from its own site */
+@font-face{font-family:"Space Grotesk";src:url(SpaceGrotesk-Bold.ttf);font-weight:700;font-display:swap}
+.driving{--route:#b99bff;--road:#413f48;--muted:#cbc8ce;background:#242327;color:#f6f4f2;font-family:-apple-system,system-ui,"Segoe UI",sans-serif}
+.driving :is(h2,h3,.scenes b,.facts b){font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-stretch:normal;letter-spacing:-.01em}
+.driving h2{display:flex;align-items:center;gap:18px;font-size:clamp(38px,5.6vw,80px)}
+.driving h2 img{width:1.05em;height:1.05em;border-radius:23%}
+.driving .lead,.driving .split p,.facts p{color:var(--muted)}
+.driving .go{background:#d32f2f;color:#fff;border-radius:99px;margin-left:46px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,96px);align-items:center}
+.scenes{margin:32px 0 30px}
+.scenes button{display:block;width:100%;text-align:left;background:none;border:0;padding:14px 0 14px 46px;position:relative;color:var(--muted)}
+.scenes b{display:block;font-size:21px;line-height:1.3;color:#f6f4f2}
+.scenes button:hover b{text-decoration:underline;text-underline-offset:.2em}
+/* The road beside the list: violet up to where the car is */
+.scenes button::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:10px;background:var(--road);box-shadow:0 0 0 8px #ffffff0f;clip-path:inset(0 -8px)}
+.scenes button:has(~ [aria-pressed=true])::before{background:var(--route)}
+.scenes [aria-pressed=true]::before{background:linear-gradient(var(--route) 50%,var(--road) 50%)}
+.scenes button:first-child::before{border-radius:9px 9px 0 0;clip-path:inset(-8px -8px 0)}
+.scenes button:last-child::before{border-radius:0 0 9px 9px;clip-path:inset(0 -8px -8px)}
+.scenes [aria-pressed=true]::after{content:"";position:absolute;left:0;top:calc(50% - 17px);width:34px;height:34px;border-radius:50%;box-shadow:0 2px 12px #0008;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath fill='%230a84ff' d='M17 26 10.500 10 17 13.500 23.500 10z'/%3E%3C/svg%3E")}
+.phone{width:min(100%,340px);margin-inline:auto;padding:8px;background:#17161a;border-radius:52px;box-shadow:0 0 0 1px #ffffff1f,0 24px 60px #0007}
+.phone img{width:100%;height:auto;border-radius:44px}
+.phone img.in{animation:fade .35s both}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4vw,64px);margin-top:clamp(52px,6vw,88px)}
+.facts b{display:block;font-size:clamp(36px,3.9vw,56px);line-height:1.15;color:var(--route);white-space:nowrap}
+
+/* Maranello: the guide's gray page, white panel and condensed type */
+.maranello{--c-ink:#14171b;--mute:#5a626c;--line:#cfd4da;background:#eceef0;color:var(--c-ink);font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.maranello :is(h2,h3,.lane>span,.row a){font-family:"Avenir Next Condensed","HelveticaNeue-CondensedBold","Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;font-stretch:normal;letter-spacing:0}
+.maranello h2{font-size:clamp(44px,6.4vw,92px)}
+.maranello h3{font-size:23px;line-height:1.1}
+.maranello .go{background:var(--c-ink);color:#fff;border-radius:6px;border-bottom:3px solid #c4161c}
+.maranello .split p{color:#3d444d}
+.top{display:flex;justify-content:space-between;align-items:end;gap:28px 48px;flex-wrap:wrap}
+.top>div{flex:1 1 480px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:40px 0 14px;font-size:15px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;border-radius:3px;background:var(--c);vertical-align:-1px}
+.v8{--c:#c4161c}.v12{--c:#1d2733}.v6{--c:#a87800}.ev{--c:#1f6fb2}
+.maranello .scroll{background:#fff;border-radius:10px;padding:14px 18px 16px}
+.scroll{overflow-x:auto}
+.years{min-width:860px;display:grid}
+.lane,.axis{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px}
+.lane{border-top:1px solid var(--line);padding:9px 0}
+.lane>span{padding-top:5px;font-size:17px;line-height:1.15}
+.rows{display:grid;gap:4px}
+.row{position:relative;height:32px}
+.row a{position:absolute;inset-block:0;display:block;padding:0 9px;border-radius:4px;background:var(--c);color:#fff;font-size:16px;line-height:32px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row a:hover{filter:brightness(1.25)}
+.axis div{position:relative;height:28px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.axis div span{position:absolute}
+.hint{margin-top:12px;font-size:15px;color:var(--mute)}
+
+/* ColorGrade: one car, five looks */
+.slices{position:relative;width:min(100%,1400px);aspect-ratio:2.15;margin:clamp(36px,4vw,56px) auto 0}
+.slices button{position:absolute;inset:0;padding:0;border:0;background:none;clip-path:inset(0 calc(100% - (var(--n) + 1)*20%) 0 calc(var(--n)*20%))}
+.slices img{width:100%;height:100%;object-fit:cover;object-position:50% 74%;transition:transform .5s}
+.slices span{position:absolute;bottom:0;left:calc(var(--n)*20%);width:20%;padding:36px 8px 14px 16px;text-align:left;color:#fff;font-weight:700;font-size:16px;line-height:1.2;background:linear-gradient(transparent,#000b)}
+.slices button[aria-pressed=true] span{background:var(--accent);color:var(--on);padding-top:14px}
+.slices button:focus-visible span{outline:3px solid #fff;outline-offset:-5px}
+.look{margin-top:18px;font-size:18px}
+.look b{font-stretch:112%}
+
+.foot{border-top:1.5px solid color-mix(in srgb,currentColor 30%,transparent);padding-block:clamp(44px,5vw,72px)}
+.big{font-size:clamp(30px,3.6vw,48px)}
+.foot a{display:inline-block;padding:10px 0;margin-right:24px}
+.foot p{margin-top:12px}
+.small{font-size:14px;max-width:70ch}
+
+@media(max-width:1100px) and (min-width:861px){nav strong{flex-basis:100%}}
+@media(max-width:860px){
+  .hero{display:flex;flex-direction:column;min-height:0}
+  .shot{height:min(62svh,112vw)}
+  .shot img{object-position:50% 78%}
+  .pitch{padding:22px max(5vw,18px) 44px;gap:28px}
+  nav a{display:none}
+  .two,.split,.facts{grid-template-columns:minmax(0,1fr)}
+  .phone{width:min(82%,300px)}
+  .years{min-width:640px}
+  .driving .go{margin-left:0}
+  .lane,.axis{grid-template-columns:minmax(0,1fr);gap:4px}
+  .maranello .scroll{padding-inline:14px}
+  .lane>span{position:sticky;left:0;width:max-content;padding:0}
+  .axis>span{display:none}
+  .slices{aspect-ratio:auto;display:grid}
+  .slices button{position:relative;inset:auto;clip-path:none;height:104px;overflow:hidden}
+  .slices img{object-position:50% 72%}
+  .slices span{left:0;width:auto;min-width:52%;padding:10px 16px;background:linear-gradient(90deg,#000a,transparent)}
+  .slices button[aria-pressed=true] span{min-width:0;padding-block:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
