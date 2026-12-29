@@ -11,12 +11,6 @@
     ["pch", "PCH Sunshine", "Bright, clean coastal daylight with a cyan sky and warm asphalt. Best for blue skies and open road.", "#7cc7df"]
   ];
 
-  const SCENES = [
-    ["vibe", "Say the drive you want", "“Two hours of ocean and mountains, no freeways, coffee halfway.” You get a real route back.", "The app with a loop through the Santa Monica Mountains, made from a typed request"],
-    ["enthusiast", "See what the good road costs", "One switch compares the quickest way with the enjoyable one, in minutes.", "The app comparing a regular route with an enthusiast route to Malibu Pier"],
-    ["red", "Hear about the camera in time", "Red with a repeating sound while you’re over the limit, green once you slow down.", "The app’s red speed camera banner: 46 mph in a 35 zone"]
-  ];
-
   const GUIDE = "https://ladrivestuff.github.io/20YearsOfMaranello/";
   const FROM = 2004, TO = 2027;
   // lane, then rows of [name, page, first year, last year, engine]
@@ -73,23 +67,31 @@
   });
   paint(html.dataset.grade);
 
-  /* My Driving: three screens on one phone */
-  const screen = $("#screen"), scenes = $(".scenes");
-  scenes.innerHTML = SCENES.map(([key, title, text], n) =>
-    `<button type="button" data-scene="${n}" aria-pressed="${!n}"><b>${title}</b>${text}</button>`).join("");
-  screen.alt = SCENES[0][3];
-  let timer;
-  const show = (key, alt) => swap(screen, i => { i.src = `img/drive-${key}.webp`; i.alt = alt });
-  scenes.addEventListener("click", e => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    const [key, , , alt] = SCENES[b.dataset.scene];
-    scenes.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    clearTimeout(timer);
-    show(key, alt);
-    // The camera banner turns green a moment later, as it does when you slow down.
-    if (key === "red") timer = setTimeout(() => show("green", "The same banner in green: 32 mph in a 35 zone"), 2200);
-  });
+  /* My Driving: the three steps play by themselves, one every 1.5 seconds */
+  const EVERY = 1500;
+  const list = $("#scenes"), steps = [...list.children], screens = [...$("#phone").children];
+  const turnOn = (all, n) => all.forEach((x, i) => x.classList.toggle("on", i === n));
+  const park = () => {
+    const on = list.querySelector(".on");
+    list.style.setProperty("--y", on.offsetTop + on.offsetHeight / 2 + "px");
+  };
+  let step = 0, clock, brake;
+  const drive = () => {
+    step = (step + 1) % steps.length;
+    turnOn(steps, step);
+    turnOn(screens, step);
+    park();
+    // The camera banner turns green halfway through its turn, as it does when you slow down.
+    clearTimeout(brake);
+    if (step === 2) brake = setTimeout(() => turnOn(screens, 3), EVERY / 2);
+  };
+  new ResizeObserver(park).observe(list);
+  // It only runs while it can be seen, and not for people who asked for less motion.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    new IntersectionObserver(([seen]) => {
+      clearInterval(clock);
+      if (seen.isIntersecting) clock = setInterval(drive, EVERY);
+    }, { threshold: .2 }).observe(list.closest(".two"));
 
   /* Maranello: the guide's timeline, every bar a link */
   const at = y => (y - FROM) / (TO - FROM) * 100;
