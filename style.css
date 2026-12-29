@@ -72,6 +72,32 @@ img{display:block;max-width:100%}
 .grades img{width:100%;height:100%;object-fit:cover;object-position:50% 74%}
 .grades figcaption{position:absolute;inset:auto 0 0;padding:56px 20px 16px;color:#fff;font-weight:700;font-size:clamp(18px,1.8vw,24px);line-height:1.2;background:linear-gradient(transparent,#000b)}
 
+/* Agent-to-agent photos: the red leather of the car in the demo. script.js plays the shoot. */
+.agents{background:#80191e;color:#fff}
+.agents h2{font-size:clamp(32px,4.6vw,66px)}
+.shoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);margin-top:clamp(32px,4vw,56px);border-radius:14px;overflow:hidden;background:#1a1314;box-shadow:0 24px 60px #0005}
+.talk{padding:clamp(18px,2.2vw,32px)}
+.who,.strip{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.who{grid-template-columns:repeat(3,1fr);font-weight:700;color:#a1908f}
+.who li{padding-top:9px;border-top:3px solid #4a393a;transition:color .25s,border-color .25s}
+.who .on{color:#fff;border-color:#ff5a52}
+.lines{display:grid;margin-top:22px}
+.lines p{grid-area:1/1;visibility:hidden;font-size:clamp(15px,1.25vw,18px);line-height:1.55}
+.lines p.on{visibility:visible}
+.lines span{opacity:0}.lines span.on{opacity:1;transition:opacity .2s}
+.lines p:is(:first-child,:nth-child(7)){font-size:clamp(20px,1.8vw,26px);line-height:1.4;font-weight:600}
+.set{display:grid;align-content:start;gap:8px;padding:8px}
+.frame{position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden;background:#2a2021}
+.frame img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 0s .5s}
+.frame .on{opacity:1;z-index:1;transition:opacity .5s}
+.frame::after{content:"";position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .3s;background:linear-gradient(100deg,#1a1314b0 35%,#ffffff40 50%,#1a1314b0 65%) 0 0/300% 100%}
+.busy::after{opacity:1;animation:render 1.1s linear infinite}
+@keyframes render{from{background-position:100% 0}to{background-position:0 0}}
+.strip{grid-template-columns:repeat(5,1fr)}
+.strip li{aspect-ratio:3/2;border-radius:5px;overflow:hidden;background:#2a2021}
+.strip .on{outline:2px solid #ff5a52}
+.strip img{width:100%;height:100%;object-fit:cover}
+
 /* VinylFinder and PlaceFinder: each app's own colors */
 .vinyl,.place,.playlist{font-family:-apple-system,system-ui,"Segoe UI",sans-serif}
 .vinyl h2,.place h2,.playlist h2{font-size:clamp(38px,5.6vw,80px);font-stretch:normal;font-weight:750}
@@ -128,6 +154,7 @@ img{display:block;max-width:100%}
   .grades{aspect-ratio:1.3}
   .grades img{object-position:50% 78%}
   .two{grid-template-columns:minmax(0,1fr)}
+  .shoot{grid-template-columns:minmax(0,1fr)}.set{order:-1}
   .phone{width:min(82%,300px)}
   .driving .go{margin-left:0}
 }

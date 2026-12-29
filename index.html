@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Varun Arora: AI projects</title>
-<meta name="description" content="An iPhone app that finds better roads, a guide to 20 years of Ferrari, color grading for photos and video, a vinyl tracker, quick playlists for new records and a home finder.">
+<meta name="description" content="An iPhone app that finds better roads, a guide to 20 years of Ferrari, color grading for photos and video, AI agents that shoot photos together, a vinyl tracker, quick playlists for new records and a home finder.">
 <meta name="theme-color" content="#33446f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Varun Arora: AI projects">
 <meta property="og:title" content="Varun Arora: What I’m building with AI">
-<meta property="og:description" content="An iPhone app that finds better roads, a guide to 20 years of Ferrari, color grading for photos and video, a vinyl tracker, quick playlists for new records and a home finder.">
+<meta property="og:description" content="An iPhone app that finds better roads, a guide to 20 years of Ferrari, color grading for photos and video, AI agents that shoot photos together, a vinyl tracker, quick playlists for new records and a home finder.">
 <meta property="og:url" content="https://varuaror.github.io/AIProjects/">
 <meta property="og:image" content="https://varuaror.github.io/AIProjects/preview.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Roboto+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to the projects</a>
@@ -102,6 +102,15 @@
   <p class="wrap built"><b>Built with</b> Claude skill, Python, NumPy, Pillow, FFmpeg</p>
 </section>
 
+<section class="band agents" id="agenttoagent">
+  <div class="wrap">
+    <h2>Agent-to-Agent Photo Generation</h2>
+    <p class="lead">I describe a shoot in one line. Claude turns it into detailed prompts, runs them in Gemini, checks every render and redoes the ones that miss. It takes most of the prompt engineering out of getting accurate, consistent photos.</p>
+    <div class="shoot" id="shoot" role="img" aria-label="A one-line request for a white Ferrari F8 with Italian stripes becomes five detailed prompts written by Claude, five photos made by Gemini, and a redo of the fifth"></div>
+  </div>
+  <p class="wrap built"><b>Built with</b> Claude Code, Claude in Chrome, Gemini</p>
+</section>
+
 <section class="band place" id="placefinder">
   <div class="wrap two flip">
     <div>
@@ -147,6 +156,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=21"></script>
+<script src="script.js?v=22"></script>
 </body>
 </html>

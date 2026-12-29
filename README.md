@@ -1,6 +1,6 @@
 # AI projects
 
-Varun Arora's portfolio of AI projects: My Driving, 20 Years of Maranello, ColorGrade, PlaceFinder, VinylFinder and Vinyl Playlist Maker.
+Varun Arora's portfolio of AI projects: My Driving, 20 Years of Maranello, ColorGrade, Agent-to-Agent Photo Generation, PlaceFinder, VinylFinder and Vinyl Playlist Maker.
 
 https://varuaror.github.io/AIProjects/
 
@@ -19,3 +19,5 @@ The `drive` clip is the last 12 seconds of a drive, before and after Crest Sundo
 Vinyl Playlist Maker shows its real matches for the Mass Effect Trilogy box set (Spacelab9). Covers belong to their owners.
 
 `tools/preview.py` draws both `preview.jpg` and `img/header.webp` (the same picture at 2x, faded behind the header).
+
+The F8 photos are AI-generated: prompts by Claude, images by Gemini. The prompts in the demo are the ones that were sent.

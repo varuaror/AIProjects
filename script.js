@@ -44,6 +44,50 @@
   let look = 0;
   stepped($("#grades"), 2000, () => turnOn(looks, look = (look + 1) % looks.length), () => turnOn(looks, look = 0));
 
+  /* Agent-to-agent photos: the real F8 shoot, word for word. One request, the prompts Claude typed into Gemini, the renders,
+     and the check that sent the fifth shot back. Who is talking, the words, the picture they lead to, its place in the set. */
+  const SHOOT = [
+    ["Me", "Can you generate me a 5-image photoshoot set for: F8 in white with the Italian stripes down the middle with red interior"],
+    ["Claude", "Generate an image: Photorealistic automotive photograph of a Ferrari F8 Tributo coupe in gloss white (Bianco Avus). A narrow Italian tricolore stripe, green, white and red in equal bands, with thin dark gray pinstripes on both edges of the white band, runs down the exact center of the car from the nose over the hood, roof and engine cover. Rich red leather interior visible through the glass. Silver forged wheels, yellow brake calipers. Low front three-quarter view on an empty coastal highway, bright late-morning sun, cyan sky, ocean behind. 50mm lens, crisp reflections, accurate factory body proportions, no text, no people. Landscape 3:2.", "1", 0],
+    ["Claude", "Generate a new image of the same exact car as the image above: same white paint, same green, white and red center stripe with thin gray pinstripes, same wheels, same red interior. High view from directly in front, looking down the center line, with the stripe running unbroken from nose to roof. Dark clean asphalt, symmetrical composition, soft overcast light, 35mm lens. Photorealistic, no text, no people. Landscape 3:2.", "2", 1],
+    ["Claude", "Generate a new image of the same exact car as the first image in this chat: same white paint, same green, white and red center stripe with thin gray pinstripes, same wheels, same red interior. Low rear three-quarter view in a dark concrete showroom, one large overhead softbox tracing the roofline, the F8 Tributo’s four round tail lights glowing, louvered clear engine cover with the stripe continuing over it. Deep blacks, muted tones, 85mm lens. Photorealistic, no text, no people. Landscape 3:2.", "3", 2],
+    ["Claude", "Generate a new image of the same exact car as the first image in this chat, driver’s door open, camera at door height looking into the cabin. Rich red leather seats, door panels and lower dash, black upper dash, carbon fiber trim, Ferrari F8 Tributo flat-bottom steering wheel with paddle shifters, white door edge in the foreground. Soft window light, 35mm lens, visible leather grain and stitching. Photorealistic, no people. Landscape 3:2.", "4", 3],
+    ["Claude", "Generate a new image of the same exact car as the first image in this chat: same white paint, same green, white and red center stripe with thin gray pinstripes, same wheels, same red interior. It is driving on a winding canyon road at golden hour. Side-on tracking shot with a slight front angle, car sharp, wheels spinning, background and road in motion blur. Warm backlight along the roofline, stripe visible on hood and roof, red interior visible through the side window, driver only a dark silhouette. 70mm lens. Photorealistic, no text. Landscape 3:2.", "5a", 4],
+    ["Claude", "The light is lovely, but the car looks nearly parked and the stripe looks faded. I’d redo number 5 with stronger motion blur and a bolder stripe."],
+    ["Claude", "Generate a new image of the same exact car as the first image in this chat, moving fast. Panning photograph at 1/30 second shutter speed: the car body is sharp, the wheel spokes are blurred into spinning discs, and the road, guardrail and canyon hillside are smeared into strong horizontal motion streaks. Front three-quarter tracking view from a slightly raised camera car, so the bold, saturated green, white and red center stripe is clearly visible on the hood and roof, at the same width and color as in the first image. Same gloss white paint, silver wheels, yellow calipers and red interior, with a driver as a dark silhouette behind the wheel. Winding canyon road at golden hour, warm backlight along the roofline. Photorealistic, no text. Landscape 3:2.", "5", 4]
+  ];
+  const shoot = $("#shoot"), sizes = "(max-width: 860px) 92vw, 800px";
+  const picture = n => `<img src="img/f8-${n}-640.webp" srcset="img/f8-${n}-640.webp 640w, img/f8-${n}.webp 1248w" sizes="${sizes}" width="1248" height="832" loading="lazy" alt="">`;
+  shoot.innerHTML = `<div class="talk"><ol class="who"><li>Me</li><li>Claude</li><li>Gemini</li></ol>
+      <div class="lines">${SHOOT.map(([, words]) => `<p>${words.split(" ").map(w => `<span>${w} </span>`).join("")}</p>`).join("")}</div></div>
+    <div class="set"><div class="frame">${SHOOT.map(([, , n]) => n ? picture(n) : "").join("")}</div>
+      <ol class="strip">${"<li></li>".repeat(5)}</ol></div>`;
+  const all = s => [...shoot.querySelectorAll(s)];
+  const people = all(".who li"), lines = all(".lines p").map(p => [p, [...p.children]]), frame = shoot.querySelector(".frame"), shots = all(".frame img"), strip = all(".strip li");
+  const renders = SHOOT.filter(s => s[2]);
+  let line = 0, tick = 0;
+  const speaks = name => people.forEach(li => li.classList.toggle("on", li.textContent === name));
+  const shootStart = () => {
+    line = tick = 0;
+    speaks("Me"); turnOn(shots, -1); turnOn(strip, -1); frame.classList.remove("busy");
+    strip.forEach(li => li.replaceChildren());
+    lines.forEach(([p, words]) => { p.classList.remove("on"); words.forEach(w => w.classList.remove("on")); });
+  };
+  const shootOn = () => {
+    const [name, , n, place] = SHOOT[line], words = lines[line][1];
+    const type = n ? (line === 1 ? 26 : 16) : 14, wait = n ? 9 : 0, hold = line === SHOOT.length - 1 ? 40 : n ? 13 : 16;
+    if (!tick) { speaks(name); turnOn(lines.map(l => l[0]), line); }
+    if (tick <= type) words.forEach((w, i) => w.classList.toggle("on", i < words.length * tick / type));
+    if (n && tick === type) { speaks("Gemini"); frame.classList.add("busy"); turnOn(strip, place); }
+    if (n && tick === type + wait) {
+      frame.classList.remove("busy"); turnOn(shots, renders.indexOf(SHOOT[line]));
+      strip[place].innerHTML = `<img src="img/f8-${n}-640.webp" width="640" height="427" alt="">`;
+    }
+    if (++tick > type + wait + hold) { tick = 0; line++; if (line === SHOOT.length) shootStart(); }
+  };
+  shootStart();
+  stepped(shoot, 100, shootOn, shootStart);
+
   /* Vinyl Playlist Maker: the Mass Effect Trilogy box set, its first real job. Six of the 85 songs go through each step:
      tracklist, the JSON file, the Spotify API requests, the playlist. Place on the record, song, album in the file, album found, time. */
   const SONGS = [
