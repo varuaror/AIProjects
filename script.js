@@ -2,13 +2,13 @@
   const $ = s => document.querySelector(s);
   const html = document.documentElement;
 
-  // key, name, two swatch colors, description, page color
+  // key, name, description, page color
   const GRADES = [
-    ["noir", "Showroom Noir", "#171417", "#f26a21", "Dark and moody, with deep cool blacks and muted greens. Best for garages, night and overcast days.", "#171417"],
-    ["crest", "Crest Sundown", "#0d1433", "#f8c21c", "Deep dusk: gold yellows, cobalt blues, inky blacks and a quiet navy sky. Best for sunset and dark roads.", "#0d1433"],
-    ["brickhouse", "Vintage Brickhouse", "#3f6268", "#e6b23c", "Faded film, with teal-charcoal blacks and golden midtones. Best for brick, city streets and classic cars.", "#23383b"],
-    ["magazine", "Daylight Magazine", "#5b74b5", "#ffd60a", "Crisp, high-contrast sun with slate-blue skies and golden yellow. Best for hard daylight and mountains.", "#33446f"],
-    ["pch", "PCH Sunshine", "#46b4d6", "#ffdc14", "Bright, clean coastal daylight with a cyan sky and warm asphalt. Best for blue skies and open road.", "#7cc7df"]
+    ["noir", "Showroom Noir", "Dark and moody, with deep cool blacks and muted greens. Best for garages, night and overcast days.", "#171417"],
+    ["crest", "Crest Sundown", "Deep dusk: gold yellows, cobalt blues, inky blacks and a quiet navy sky. Best for sunset and dark roads.", "#0d1433"],
+    ["brickhouse", "Vintage Brickhouse", "Faded film, with teal-charcoal blacks and golden midtones. Best for brick, city streets and classic cars.", "#23383b"],
+    ["magazine", "Daylight Magazine", "Crisp, high-contrast sun with slate-blue skies and golden yellow. Best for hard daylight and mountains.", "#33446f"],
+    ["pch", "PCH Sunshine", "Bright, clean coastal daylight with a cyan sky and warm asphalt. Best for blue skies and open road.", "#7cc7df"]
   ];
 
   const SCENES = [
@@ -50,16 +50,14 @@
     next.decode().then(show, show);
   };
 
-  /* Grades: hero buttons, slices and page colors all follow one choice */
-  $(".grades").innerHTML = GRADES.map(([key, name, a, b]) =>
-    `<button type="button" data-key="${key}"><i style="--a:${a};--b:${b}"></i>${name}</button>`).join("");
+  /* Grades: picking a slice changes the opening photo and the page colors */
   $("#slices").innerHTML = GRADES.map(([key, name], n) =>
     `<button type="button" data-key="${key}" style="--n:${n}"><img src="${file(key, 1500)}" srcset="${set(key)}" sizes="100vw" loading="lazy" alt=""><span>${name}</span></button>`).join("");
 
   const heroPhoto = $("#shot img");
   let shown = "pch";
   const paint = key => {
-    const [, name, , , about, color] = GRADES.find(g => g[0] === key);
+    const [, name, about, color] = GRADES.find(g => g[0] === key);
     html.dataset.grade = key;
     $("meta[name=theme-color]").content = color;
     document.querySelectorAll("[data-key]").forEach(b => b.setAttribute("aria-pressed", b.dataset.key === key));
