@@ -1,6 +1,22 @@
 {
   const $ = s => document.querySelector(s);
 
+  /* Every demo starts from its beginning once most of it is in view, and goes back to the beginning when it has left. */
+  const demo = (box, start, reset) => {
+    let on = false;
+    new IntersectionObserver(seen => {
+      const { isIntersecting, intersectionRect: r, boundingClientRect: b, rootBounds } = seen[seen.length - 1];
+      const most = r.height >= .6 * Math.min(b.height, rootBounds ? rootBounds.height : innerHeight);
+      if (!on && isIntersecting && most) { on = true; start(); }
+      else if (on && !isIntersecting) { on = false; reset(); }
+    }, { threshold: Array.from({ length: 21 }, (_, n) => n / 20) }).observe(box);
+  };
+  /* For the demos made of steps: one step every so often, but not in a hidden tab */
+  const stepped = (box, every, next, reset) => {
+    let timer;
+    demo(box, () => { timer = setInterval(() => { if (!document.hidden) next(); }, every); }, () => { clearInterval(timer); reset(); });
+  };
+
   /* My Driving: the three steps play by themselves, one every 1.5 seconds */
   const EVERY = 1500;
   const list = $("#scenes"), steps = [...list.children], screens = [...$("#phone").children];
@@ -10,8 +26,8 @@
     list.style.setProperty("--y", on.offsetTop + on.offsetHeight / 2 + "px");
   };
   let step = 0, brake;
-  const drive = () => {
-    step = (step + 1) % steps.length;
+  const show = n => {
+    step = n;
     turnOn(steps, step);
     turnOn(screens, step);
     park();
@@ -20,13 +36,13 @@
     if (step === 2) brake = setTimeout(() => turnOn(screens, 3), EVERY / 2);
   };
   new ResizeObserver(park).observe(list);
-  // Always running, except in a hidden tab. For people who asked for less motion, style.css drops the gliding and fading.
-  setInterval(() => { if (!document.hidden) drive() }, EVERY);
+  // For people who asked for less motion, style.css drops the gliding and fading.
+  stepped($("#phone"), EVERY, () => show((step + 1) % steps.length), () => show(0));
 
   /* ColorGrade: the whole photo changes from look to look */
   const looks = [...$("#grades").children];
   let look = 0;
-  setInterval(() => { if (!document.hidden) turnOn(looks, look = (look + 1) % looks.length) }, 2000);
+  stepped($("#grades"), 2000, () => turnOn(looks, look = (look + 1) % looks.length), () => turnOn(looks, look = 0));
 
   /* Vinyl Playlist Maker: the Mass Effect Trilogy box set, its first real job. Six of the 85 songs go through each step:
      tracklist, the JSON file, the Spotify API requests, the playlist. Place on the record, song, album in the file, album found, time. */
@@ -51,12 +67,13 @@
     <div class="record"><div class="sleeve"><img src="img/cover-mass-effect.webp" width="300" height="300" alt=""></div><div><small>Vinyl box set</small><b>Mass Effect Trilogy</b><small class="count"></small></div><div class="play"></div></div>
     <ol class="songs">${"<li></li>".repeat(SONGS.length)}</ol>`;
   const rows = maker.querySelectorAll(".songs li"), count = maker.querySelector(".count");
+  const enter = () => {
+    maker.className = "maker step" + stage;
+    maker.querySelectorAll(".flow li").forEach((li, n) => li.classList.toggle("on", n <= stage));
+    if (!stage) count.textContent = "85 songs";
+  };
   const play = () => {
-    if (!beat) {
-      maker.className = "maker step" + stage;
-      maker.querySelectorAll(".flow li").forEach((li, n) => li.classList.toggle("on", n <= stage));
-      if (!stage) count.textContent = "85 songs";
-    }
+    if (!beat) enter();
     if (rows[beat]) { rows[beat].className = "in"; rows[beat].innerHTML = FLOW[stage][2](SONGS[beat], beat); }
     if (rows[beat - 4]) rows[beat - 4].className = "";
     if (stage === 2) {   // each request comes back with the album its song is on
@@ -65,21 +82,20 @@
     }
     if (++beat === FLOW[stage][1]) { beat = 0; stage = (stage + 1) % FLOW.length; }
   };
-  play();
-  setInterval(() => { if (!document.hidden) play(); }, 120);
+  const rewind = () => { stage = beat = 0; rows.forEach(row => row.replaceChildren()); enter(); };
+  rewind();
+  stepped(maker, 120, play, rewind);
 
-  /* The recordings: the phone cut on narrow screens, playing only while in view */
+  /* The recordings: the phone cut on narrow screens. Each is fetched a little before it is reached, so it can start at once. */
   const cut = matchMedia("(max-width: 640px)").matches ? "phone" : "wide";
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const watch = new IntersectionObserver(seen => seen.forEach(({ target: v, isIntersecting }) => {
-    if (!isIntersecting) return v.pause();
-    if (!v.src) v.src = `video/${v.dataset.film}-${cut}.mp4`;
-    // Some phones refuse to start a video by themselves, for example in Low Power Mode: offer the play button.
-    v.play().catch(() => { v.controls = !document.hidden });
-  }), { rootMargin: "200px" });
+  const fetchFilm = v => { if (!v.src) { v.preload = "auto"; v.src = `video/${v.dataset.film}-${cut}.mp4`; } };
+  const near = new IntersectionObserver(seen => seen.forEach(({ target, isIntersecting }) => isIntersecting && fetchFilm(target)), { rootMargin: "600px" });
   document.querySelectorAll(".film").forEach(v => {
     v.poster = `video/${v.dataset.film}-${cut}.webp`;
-    if (still) { v.controls = true; v.src = `video/${v.dataset.film}-${cut}.mp4`; }
-    else watch.observe(v);
+    near.observe(v);
+    if (still) { v.controls = true; return; }
+    // Some phones refuse to start a video by themselves, for example in Low Power Mode: offer the play button.
+    demo(v, () => { fetchFilm(v); v.play().catch(e => { if (e.name === "NotAllowedError") v.controls = true; }); }, () => { v.pause(); v.currentTime = 0; });
   });
 }
