@@ -156,7 +156,9 @@ img{display:block;max-width:100%}
   .two{grid-template-columns:minmax(0,1fr)}
   .shoot{grid-template-columns:minmax(0,1fr)}.set{order:-1}
   .phone{width:min(82%,300px)}
-  .driving .go{margin-left:0}
+  /* the button goes under the phone */
+  .driving .two{row-gap:0}.driving .two>:first-child{display:contents}
+  .driving .go{order:1;justify-self:center;margin:36px 0 0}
 }
 @media(max-width:640px){.record{gap:10px;height:96px}.sleeve{--s:80px}.record b{font-size:18px}.play{width:38px;height:38px}.maker{font-size:15px}.songs li:nth-child(n+6){display:none}.flow{gap:6px;font-size:12px}.step1 .songs,.step2 .songs{font-size:11.5px}.film.sides{aspect-ratio:80/63;max-width:none}.film{aspect-ratio:7/8;max-width:440px;margin-inline:auto}.guide{aspect-ratio:390/560}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
