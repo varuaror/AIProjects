@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-grade="pch">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,20 +18,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://varuaror.github.io/AIProjects/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<script>
-/* Pick the look before anything is drawn: the visitor's last choice, else day or night. */
-{
-  const known = ["noir", "crest", "brickhouse", "magazine", "pch"];
-  let grade = null;
-  try { grade = localStorage.getItem("grade") } catch {}
-  if (!known.includes(grade)) grade = matchMedia("(prefers-color-scheme: dark)").matches ? "crest" : "pch";
-  document.documentElement.dataset.grade = grade;
-}
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Roboto+Condensed:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to the projects</a>
@@ -87,10 +77,16 @@
 <section class="band colorgrade" id="colorgrade">
   <div class="wrap">
     <h2>ColorGrade</h2>
-    <p class="lead">Five named looks for car photos and video, each measured from car photography posted on Instagram. Say “run Crest Sundown on this” and Claude hands back a finished file, with your original untouched. Pick a look to see its colors.</p>
+    <p class="lead">A growing library of named looks for car photos and video, each measured from car photography posted on Instagram. Say “run Crest Sundown on this” and Claude hands back a finished file, with your original untouched.</p>
+    <p class="lead">Video is graded as it moves, not with one filter over the whole clip. It rebalances sky and land in every frame, opens up deep shade, and lets the light follow the car, then smooths each change so nothing flickers. Here are some of the looks.</p>
   </div>
-  <div class="slices" id="slices"></div>
-  <p class="wrap look" id="look" aria-live="polite"></p>
+  <div class="slices">
+    <figure style="--n:0"><img src="img/noir-1500.webp" srcset="img/noir-800.webp 800w, img/noir-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="A yellow Porsche GT4 RS at a mountain overlook, in the look Showroom Noir"><figcaption>Showroom Noir</figcaption></figure>
+    <figure style="--n:1"><img src="img/crest-1500.webp" srcset="img/crest-800.webp 800w, img/crest-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="The same car in Crest Sundown"><figcaption>Crest Sundown</figcaption></figure>
+    <figure style="--n:2"><img src="img/brickhouse-1500.webp" srcset="img/brickhouse-800.webp 800w, img/brickhouse-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="The same car in Vintage Brickhouse"><figcaption>Vintage Brickhouse</figcaption></figure>
+    <figure style="--n:3"><img src="img/magazine-1500.webp" srcset="img/magazine-800.webp 800w, img/magazine-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="The same car in Daylight Magazine"><figcaption>Daylight Magazine</figcaption></figure>
+    <figure style="--n:4"><img src="img/pch-1500.webp" srcset="img/pch-800.webp 800w, img/pch-1500.webp 1500w" sizes="(max-width: 1400px) 100vw, 1400px" width="1500" height="1760" loading="lazy" alt="The same car in PCH Sunshine"><figcaption>PCH Sunshine</figcaption></figure>
+  </div>
   <p class="wrap built"><b>Built with</b> Claude skill, Python, NumPy, Pillow, FFmpeg</p>
 </section>
 
@@ -100,10 +96,9 @@
   <div class="wrap">
     <p class="big">Varun Arora</p>
     <p><a href="https://github.com/varuaror">GitHub</a> <a href="https://ladrivestuff.github.io/MyDriving/">My Driving</a> <a href="https://ladrivestuff.github.io/20YearsOfMaranello/">20 Years of Maranello</a></p>
-    <p class="small">App screens show example routes. Map data © OpenStreetMap contributors. The Ferrari guide is an unofficial fan project. Not affiliated with Apple, Ferrari, Porsche or TomTom.</p>
   </div>
 </footer>
 
-<script src="script.js?v=6"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>

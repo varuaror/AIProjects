@@ -1,15 +1,5 @@
 {
   const $ = s => document.querySelector(s);
-  const html = document.documentElement;
-
-  // key, name, description
-  const GRADES = [
-    ["noir", "Showroom Noir", "Dark and moody, with deep cool blacks and muted greens. Best for garages, night and overcast days."],
-    ["crest", "Crest Sundown", "Deep dusk: gold yellows, cobalt blues, inky blacks and a quiet navy sky. Best for sunset and dark roads."],
-    ["brickhouse", "Vintage Brickhouse", "Faded film, with teal-charcoal blacks and golden midtones. Best for brick, city streets and classic cars."],
-    ["magazine", "Daylight Magazine", "Crisp, high-contrast sun with slate-blue skies and golden yellow. Best for hard daylight and mountains."],
-    ["pch", "PCH Sunshine", "Bright, clean coastal daylight with a cyan sky and warm asphalt. Best for blue skies and open road."]
-  ];
 
   const GUIDE = "https://ladrivestuff.github.io/20YearsOfMaranello/";
   const FROM = 2004, TO = 2027;
@@ -23,27 +13,6 @@
     ["Icona", [["Monza SP", "monza", 2018, 2022, "v12"]], [["Daytona SP3", "sp3", 2021, 2025, "v12"]]],
     ["Electric", [["Luce", "luce", 2025, 2027, "ev", 2026]]]
   ];
-
-  const file = (key, w) => `img/${key}-${w}.webp`;
-  const set = key => `${file(key, 800)} 800w, ${file(key, 1500)} 1500w`;
-
-  /* Grades: picking a slice changes the colors of its section */
-  $("#slices").innerHTML = GRADES.map(([key, name], n) =>
-    `<button type="button" data-key="${key}" style="--n:${n}"><img src="${file(key, 1500)}" srcset="${set(key)}" sizes="100vw" loading="lazy" alt=""><span>${name}</span></button>`).join("");
-
-  const paint = key => {
-    const [, name, about] = GRADES.find(g => g[0] === key);
-    html.dataset.grade = key;
-    document.querySelectorAll("[data-key]").forEach(b => b.setAttribute("aria-pressed", b.dataset.key === key));
-    $("#look").innerHTML = `<b>${name}.</b> ${about}`;
-  };
-  document.addEventListener("click", e => {
-    const b = e.target.closest("[data-key]");
-    if (!b) return;
-    paint(b.dataset.key);
-    try { localStorage.setItem("grade", b.dataset.key) } catch {}
-  });
-  paint(html.dataset.grade);
 
   /* My Driving: the three steps play by themselves, one every 1.5 seconds */
   const EVERY = 1500;
