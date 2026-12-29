@@ -27,37 +27,16 @@
   const file = (key, w) => `img/${key}-${w}.webp`;
   const set = key => `${file(key, 800)} 800w, ${file(key, 1500)} 1500w`;
 
-  // Swap a picture only once the next one is ready, so nothing flashes.
-  const swap = (img, change) => {
-    const next = img.cloneNode();
-    next.removeAttribute("loading");
-    next.className = "";
-    change(next);
-    img.wanted = next;
-    const show = () => {
-      if (img.wanted !== next) return;
-      change(img);
-      img.classList.remove("in");
-      void img.offsetWidth;
-      img.classList.add("in");
-    };
-    next.decode().then(show, show);
-  };
-
-  /* Grades: picking a slice changes the opening photo and the page colors */
+  /* Grades: picking a slice changes the page colors */
   $("#slices").innerHTML = GRADES.map(([key, name], n) =>
     `<button type="button" data-key="${key}" style="--n:${n}"><img src="${file(key, 1500)}" srcset="${set(key)}" sizes="100vw" loading="lazy" alt=""><span>${name}</span></button>`).join("");
 
-  const heroPhoto = $("#shot img");
-  let shown = "pch";
   const paint = key => {
     const [, name, about, color] = GRADES.find(g => g[0] === key);
     html.dataset.grade = key;
     $("meta[name=theme-color]").content = color;
     document.querySelectorAll("[data-key]").forEach(b => b.setAttribute("aria-pressed", b.dataset.key === key));
     $("#look").innerHTML = `<b>${name}.</b> ${about}`;
-    if (key !== shown) swap(heroPhoto, i => { i.srcset = set(key); i.src = file(key, 1500) });
-    shown = key;
   };
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-key]");
