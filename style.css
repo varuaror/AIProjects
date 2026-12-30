@@ -25,7 +25,9 @@ img{display:block;max-width:100%}
 /* The artwork from the link preview, faded into the blue so the words stay easy to read */
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/header.webp) 100% 50%/cover no-repeat;opacity:.17;-webkit-mask:linear-gradient(100deg,#0000 12%,#000 92%);mask:linear-gradient(100deg,#0000 12%,#000 92%)}
 .hero>*{max-width:1400px;margin-inline:auto}
-.name{font-weight:700;font-stretch:112%;padding:10px 0}
+.name{display:flex;align-items:center;gap:12px;font-weight:700;font-stretch:112%;padding:10px 0}
+/* The icon's own tile is the header's blue, so its edges are pulled in to line the mark up with the headline */
+.name img{flex:none;width:40px;height:40px;margin:-6px -4px}
 .say{padding-top:clamp(20px,2.4vw,36px)}
 .say p{font-size:clamp(19px,2vw,28px);line-height:1.4;text-wrap:balance;margin-top:clamp(20px,2.4vw,36px)}
 
