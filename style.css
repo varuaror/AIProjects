@@ -29,7 +29,7 @@ img{display:block;max-width:100%}
 .say{padding-top:clamp(20px,2.4vw,36px)}
 .say p{font-size:clamp(19px,2vw,28px);line-height:1.4;text-wrap:balance;margin-top:clamp(20px,2.4vw,36px)}
 
-/* My Driving: colors, type and shapes from its own site */
+/* Joyway: colors, type and shapes from its own site */
 @font-face{font-family:"Space Grotesk";src:url(SpaceGrotesk-Bold.ttf);font-weight:700;font-display:swap}
 .driving .built b{color:#f6f4f2}
 .driving{--route:#b99bff;--road:#413f48;--muted:#cbc8ce;background:#242327;color:#f6f4f2;font-family:-apple-system,system-ui,"Segoe UI",sans-serif}

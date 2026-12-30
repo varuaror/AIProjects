@@ -20,7 +20,7 @@
     demo(box, () => { box.classList.add("playing"); timer = setInterval(() => { if (!document.hidden) next(); }, every); }, () => { box.classList.remove("playing"); clearInterval(timer); reset(); }, whole);
   };
 
-  /* My Driving: the three steps play by themselves, one every 1.5 seconds */
+  /* Joyway: the three steps play by themselves, one every 1.5 seconds */
   const EVERY = 1500;
   const list = $("#scenes"), steps = [...list.children], screens = [...$("#phone").children];
   const turnOn = (all, n) => all.forEach((x, i) => x.classList.toggle("on", i === n));
